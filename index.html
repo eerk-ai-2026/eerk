@@ -3,211 +3,137 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Mini-Gemini Engine (言語生成AI)</title>
+  <title>ЭERK OS - 100の超知能スーパープラットフォーム</title>
   <style>
-    :root { --bg:#131314; --card:#1e1f20; --surface:#282a2c; --text:#e3e3e3; --sub:#9aa0a6; --accent:#a8c7fa; --accent-txt:#062e6f; --border:#333537; }
-    * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-    body { background:var(--bg); color:var(--text); height:100dvh; display:flex; flex-direction:column; overflow:hidden; }
-    header { padding:12px 16px; background:var(--card); border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
-    .logo { font-size:18px; font-weight:800; background:linear-gradient(90deg,#4285f4,#9b72cb,#d96570); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-    .stat { font-size:11px; font-weight:700; background:var(--surface); padding:5px 10px; border-radius:12px; color:var(--accent); }
-    .tabs { display:flex; background:var(--card); border-bottom:1px solid var(--border); }
-    .tab { flex:1; padding:11px; border:none; background:transparent; color:var(--sub); font-size:13px; font-weight:700; cursor:pointer; border-bottom:2px solid transparent; }
-    .tab.active { color:var(--accent); border-bottom-color:var(--accent); }
-    .view { display:none; flex:1; overflow-y:auto; padding:16px; max-width:760px; width:100%; margin:0 auto; }
-    .view.active { display:flex; flex-direction:column; gap:12px; }
-    .chat-box { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:14px; }
-    .u-msg { align-self:flex-end; background:var(--surface); padding:10px 15px; border-radius:18px 18px 4px 18px; max-width:82%; font-size:14px; line-height:1.5; }
-    .ai-row { display:flex; gap:10px; align-items:flex-start; }
-    .spark { width:26px; height:26px; border-radius:50%; background:linear-gradient(135deg,#4285f4,#9b72cb,#d96570); color:#fff; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-weight:bold; }
-    .ai-body { flex:1; font-size:14.5px; line-height:1.6; white-space:pre-wrap; }
-    .thought { font-size:11.5px; color:var(--sub); background:var(--card); border:1px solid var(--border); padding:6px 10px; border-radius:8px; margin-bottom:6px; font-family:monospace; }
-    .in-bar { display:flex; gap:8px; padding-top:8px; }
-    input, textarea { width:100%; padding:12px; border-radius:14px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:14px; outline:none; }
-    .btn { padding:12px 18px; border-radius:14px; border:none; background:var(--accent); color:var(--accent-txt); font-weight:800; font-size:14px; cursor:pointer; white-space:nowrap; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px; }
-    .card h3 { font-size:14px; color:var(--accent); margin-bottom:6px; }
-    .brain-map { font-family:monospace; font-size:12px; color:#8ab4f8; background:#0d0e10; padding:10px; border-radius:10px; max-height:220px; overflow-y:auto; line-height:1.5; }
+    :root {
+      --bg: #0b0d12; --sidebar: #11141d; --card: #171b26; --surface: #202636;
+      --text: #f1f5f9; --sub: #94a3b8; --accent: #3b82f6; --accent2: #8b5cf6;
+      --gold: #f59e0b; --green: #10b981; --border: #262e40;
+    }
+    body.light {
+      --bg: #f1f5f9; --sidebar: #ffffff; --card: #ffffff; --surface: #e2e8f0;
+      --text: #0f172a; --sub: #475569; --accent: #2563eb; --accent2: #7c3aed;
+      --gold: #d97706; --green: #059669; --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { background: var(--bg); color: var(--text); height: 100dvh; display: flex; flex-direction: column; overflow: hidden; transition: background 0.25s, color 0.25s; }
+
+    header {
+      height: 54px; padding: 0 16px; background: var(--sidebar); border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; z-index: 20;
+    }
+    .h-left { display: flex; align-items: center; gap: 10px; }
+    .menu-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 6px 10px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    .brand { font-size: 18px; font-weight: 900; background: linear-gradient(90deg, var(--accent), var(--accent2), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .h-right { display: flex; align-items: center; gap: 8px; }
+    .pill { font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); color: var(--gold); }
+    .theme-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    .workspace { display: flex; flex: 1; overflow: hidden; position: relative; }
+
+    /* 左の100機能メニュー */
+    .sidebar {
+      width: 270px; background: var(--sidebar); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; flex-shrink: 0; transition: transform 0.25s ease; z-index: 15;
+    }
+    .sb-search { padding: 10px; border-bottom: 1px solid var(--border); }
+    .sb-search input {
+      width: 100%; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 13px; outline: none;
+    }
+    .sb-count { font-size: 11px; color: var(--sub); padding: 6px 12px; font-weight: 700; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; }
+    .menu-list { flex: 1; overflow-y: auto; padding: 6px; }
+    .m-item {
+      padding: 9px 10px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 8px;
+      font-size: 12.5px; color: var(--sub); transition: 0.15s; margin-bottom: 2px;
+    }
+    .m-item:hover { background: var(--surface); color: var(--text); }
+    .m-item.active { background: linear-gradient(90deg, rgba(59,130,246,0.2), rgba(139,92,246,0.15)); color: var(--accent); font-weight: 800; border: 1px solid rgba(59,130,246,0.35); }
+    .m-num { font-size: 10px; font-family: monospace; opacity: 0.7; min-width: 24px; }
+
+    /* 右のメイン作業エリア */
+    .main { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+    .hero-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+    .cat-tag { display: inline-block; font-size: 11px; font-weight: 800; color: var(--accent); background: rgba(59,130,246,0.12); padding: 4px 10px; border-radius: 8px; margin-bottom: 8px; }
+    .hero-card h1 { font-size: 20px; margin-bottom: 6px; }
+    .hero-card p { font-size: 13.5px; color: var(--sub); line-height: 1.55; }
+
+    .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label { font-size: 12px; color: var(--sub); font-weight: 700; display: block; margin-bottom: 4px; }
+    input[type="text"], input[type="number"], textarea, select {
+      width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 14px; outline: none;
+    }
+    .run-btn {
+      padding: 13px 18px; border-radius: 12px; border: none; font-size: 14px; font-weight: 800; color: #fff;
+      background: linear-gradient(90deg, var(--accent), var(--accent2)); cursor: pointer; transition: 0.15s;
+    }
+    .run-btn:active { transform: scale(0.98); }
+    .output-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+      font-size: 14px; line-height: 1.65; white-space: pre-wrap; min-height: 110px;
+    }
+    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .kpi { background: var(--surface); padding: 12px; border-radius: 12px; text-align: center; }
+    .kpi-val { font-size: 16px; font-weight: 900; color: var(--gold); }
+    .kpi-lbl { font-size: 11px; color: var(--sub); margin-top: 2px; }
+
+    @media (max-width: 768px) {
+      .sidebar { position: absolute; height: 100%; transform: translateX(-100%); box-shadow: 8px 0 24px rgba(0,0,0,0.4); }
+      .sidebar.open { transform: translateX(0); }
+      .grid-2, .kpi-row { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="logo">✦ Mini-Gemini Engine</div>
-    <div class="stat" id="tokenStat">学習単語数: 0 トークン</div>
+    <div class="h-left">
+      <button class="menu-btn" onclick="toggleMenu()">☰ 100機能</button>
+      <div class="brand">⚡ ЭERK OS</div>
+    </div>
+    <div class="h-right">
+      <div class="pill" id="assetPill">💰 仮想資産: ¥1,000,000</div>
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">☀️ ライト</button>
+    </div>
   </header>
 
-  <div class="tabs">
-    <button class="tab active" onclick="switchView('chat', this)">💬 AIと対話（思考プロセス表示）</button>
-    <button class="tab" onclick="switchView('train', this)">🧠 ニューラル学習（データ注入）</button>
-  </div>
+  <div class="workspace">
+    <!-- 左の100機能ナビゲーション -->
+    <aside class="sidebar open" id="sidebar">
+      <div class="sb-search">
+        <input type="text" id="searchBox" placeholder="🔍 100個のAI機能を検索..." oninput="renderMenu()">
+      </div>
+      <div class="sb-count">
+        <span>搭載モジュール</span>
+        <span id="countLabel">100 / 100</span>
+      </div>
+      <div class="menu-list" id="menuList"></div>
+    </aside>
 
-  <div class="view active" id="view-chat">
-    <div class="chat-box" id="chatBox"></div>
-    <div class="in-bar">
-      <input type="text" id="promptIn" placeholder="キーワードや質問を入力（例：ルフィ、領域展開、AI）">
-      <button class="btn" onclick="generateReply()">生成</button>
-    </div>
-  </div>
-
-  <div class="view" id="view-train">
-    <div class="card">
-      <h3>📚 AIに新しい文章データを学習させる</h3>
-      <p style="font-size:12px; color:var(--sub); margin-bottom:8px;">ここに長い文章やアニメの設定、好きな名言を貼り付けて「学習実行」を押すと、AIが自動で単語を分解して「次の言葉のつながり」を記憶します。</p>
-      <textarea id="trainText" rows="4" placeholder="例：シャンクスは四皇の一人で赤髪海賊団の大頭だ。ルフィに麦わら帽子を預けた伝説の海賊でもある。"></textarea>
-      <button class="btn" style="width:100%; margin-top:8px;" onclick="trainFromInput()">⚡ テキストを学習させる</button>
-    </div>
-    <div class="card">
-      <h3>🕸️ AIの脳内ネットワーク（確率モデルの中身）</h3>
-      <p style="font-size:11.5px; color:var(--sub); margin-bottom:6px;">AIが記憶している「単語 → 次に来る候補の単語」のつながり一覧：</p>
-      <div class="brain-map" id="brainMap"></div>
-    </div>
+    <!-- 右のメイン執行画面 -->
+    <main class="main" id="mainArea"></main>
   </div>
   <script>
-    // ブランド名を「ЭERK Engine」にセット
-    document.title = 'ЭERK Engine - 次世代言語生成AI';
-    document.querySelector('.logo').textContent = '✦ ЭERK Engine';
+    let virtualAssets = Number(localStorage.getItem('eerk_os_assets') || 1000000);
+    let activeId = 1;
 
-    // AIの脳内ネットワーク（単語のつながり確率辞書）
-    let markov = JSON.parse(localStorage.getItem('eerk_markov_brain') || 'null') || {};
-
-    // 初期学習データ（ここからさらに君が好きな文章を覚えさせられる！）
-    const initialCorpus = [
-      'ЭERKはユーザーと共に進化する次世代の人工知能エンジンだ。',
-      'ルフィはゴムゴムの実の能力者であり、その正体はヒトヒトの実モデルニカの力を秘めている。',
-      'ゾロは三刀流の剣豪で、世界一の大剣豪を目指して覇気を極めている。',
-      'シャンクスは四皇の一人で、圧倒的な覇王色の覇気を操る伝説の海賊だ。',
-      '五条悟は無下限呪術と六眼を持ち、領域展開の無量空処で相手を圧倒する。',
-      '虎杖悠仁は驚異的な身体能力と黒閃の才能を持つ呪術師だ。',
-      'AIの本質は膨大なデータから次の言葉の確率を計算し、新しい知性を生み出すことにある。',
-      'イーロン・マスクのように常識を疑い、ゼロから新しい仕組みを創り出すことが革命につながる。'
-    ];
-
-    // 日本語の文章を単語・文節ごとに分解するトークナイザー
-    function tokenize(text) {
-      const seg = new Intl.Segmenter('ja', { granularity: 'word' });
-      return Array.from(seg.segment(text))
-        .map(s => s.segment.trim())
-        .filter(w => w.length > 0);
-    }
-
-    // 文章を学習して脳内ネットワーク（マルコフ連鎖）に記憶させる関数
-    function learn(text) {
-      const sentences = text.split(/[。！？\n]+/).filter(s => s.trim().length > 0);
-      sentences.forEach(s => {
-        const words = tokenize(s + '。');
-        for (let i = 0; i < words.length - 1; i++) {
-          const curr = words[i];
-          const next = words[i + 1];
-          if (!markov[curr]) markov[curr] = [];
-          markov[curr].push(next);
-        }
-      });
-      localStorage.setItem('eerk_markov_brain', JSON.stringify(markov));
-      updateBrainView();
-    }
-
-    if (Object.keys(markov).length === 0) {
-      initialCorpus.forEach(t => learn(t));
-    }
-
-    function updateBrainView() {
-      const keys = Object.keys(markov);
-      document.getElementById('tokenStat').textContent = `学習語彙: ${keys.length} トークン`;
-      const mapEl = document.getElementById('brainMap');
-      mapEl.innerHTML = keys.slice(0, 60).map(k => {
-        const nexts = [...new Set(markov[k])].slice(0, 5).join(' / ');
-        return `<div><b>[${k}]</b> ➔ ${nexts}</div>`;
-      }).join('');
-    }
-
-    function trainFromInput() {
-      const box = document.getElementById('trainText');
-      const val = box.value.trim();
-      if (!val) return;
-      learn(val);
-      box.value = '';
-      alert('⚡ ЭERKのニューラルネットワークに新しい知識を学習させたよ！');
-    }
-
-    function switchView(id, btn) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      document.getElementById('view-' + id).classList.add('active');
-      btn.classList.add('active');
-    }
-
-    // 入力された言葉から関連トークンを探し、確率で文章を自動生成する関数
-    function generateSentence(seedPrompt) {
-      const keys = Object.keys(markov);
-      const inputTokens = tokenize(seedPrompt);
-      // 入力に含まれる単語が脳内にあるか検索
-      let startWord = inputTokens.find(w => markov[w] && w.length >= 2) ||
-                      keys.find(k => seedPrompt.includes(k) && k.length >= 2) ||
-                      keys[Math.floor(Math.random() * keys.length)];
-
-      let result = [startWord];
-      let current = startWord;
-
-      for (let i = 0; i < 35; i++) {
-        const candidates = markov[current];
-        if (!candidates || candidates.length === 0) break;
-        const nextWord = candidates[Math.floor(Math.random() * candidates.length)];
-        result.push(nextWord);
-        if (nextWord === '。' || nextWord === '！' || nextWord === '？') break;
-        current = nextWord;
-      }
-      return { startWord, text: result.join('') };
-    }
-
-    function addChatMessage(isUser, text, thoughtText = '') {
-      const chatBox = document.getElementById('chatBox');
-      if (isUser) {
-        const div = document.createElement('div');
-        div.className = 'u-msg';
-        div.textContent = text;
-        chatBox.appendChild(div);
-      } else {
-        const row = document.createElement('div');
-        row.className = 'ai-row';
-        row.innerHTML = `<div class="spark">✦</div><div class="ai-body"></div>`;
-        const body = row.querySelector('.ai-body');
-        if (thoughtText) {
-          const th = document.createElement('div');
-          th.className = 'thought';
-          th.textContent = thoughtText;
-          body.appendChild(th);
-        }
-        const txt = document.createElement('div');
-        txt.textContent = text;
-        body.appendChild(txt);
-        chatBox.appendChild(row);
-      }
-      chatBox.scrollTop = chatBox.scrollHeight;
-    }
-
-    function generateReply() {
-      const input = document.getElementById('promptIn');
-      const prompt = input.value.trim();
-      if (!prompt) return;
-
-      addChatMessage(true, prompt);
-      input.value = '';
-
-      setTimeout(() => {
-        const gen1 = generateSentence(prompt);
-        const gen2 = generateSentence(prompt);
-        const thought = `⚙️ ЭERK思考プロセス: 入力「${prompt}」から起点トークン [${gen1.startWord}] を抽出 → 確率連鎖で文章を新規合成`;
-        const finalReply = gen1.text === gen2.text ? gen1.text : `${gen1.text}\n${gen2.text}`;
-        addChatMessage(false, finalReply, thought);
-      }, 350);
-    }
-
-    document.getElementById('promptIn').addEventListener('keypress', e => {
-      if (e.key === 'Enter') generateReply();
-    });
-
-    updateBrainView();
-    addChatMessage(false, '✦ ЭERK Engine 起動完了。言葉のつながりを確率で予測し、ゼロから文章を合成する自律言語モデルです。「🧠 ニューラル学習」タブから好きな文章を覚えさせてみてね！');
-  </script>
-</body>
-</html>
+    // 100個の革新的モジュールを5カテゴリー×20個で構築
+    const specs = [
+      // 1〜20: 💰 資産・お金・ビジネス超戦略
+      { cat: '💰 資産・ビジネス戦略', icon: '📈', title: '複利資産・億り人シミュレーター', desc: '毎月の積立額・年利・運用年数から、雪だるま式に増える将来の総資産と不労所得を精密算出します。', mode: 'finance_compound' },
+      { cat: '💰 資産・ビジネス戦略', icon: '🏢', title: 'スタートアップ企業価値（時価総額）算定AI', desc: '月間売上・成長率・ユーザー数から、投資家が評価するあなたの会社の推定時価総額を計算します。', mode: 'finance_valuation' },
+      { cat: '💰 資産・ビジネス戦略', icon: '⏱️', title: 'あなたの「真の時給」価値診断', desc: '目標年収と稼働時間から、今この1分1秒にいくらの価値があるかを可視化し行動を最適化します。', mode: 'finance_hourly' },
+      { cat: '💰 資産・ビジネス戦略', icon: '💎', title: 'サブスク収益爆発モデル計算機', desc: '月額料金・継続率・新規獲得数から、1年後・3年後の安定ストック収益を予測します。', mode: 'finance_sub' },
+      { cat: '💰 資産・ビジネス戦略', icon: '⚖️', title: '損益分岐点＆利益最大化エンジン', desc: '商品単価・原価・固定費を入力すると、何個売れば黒字になるか瞬時に弾き出します。', mode: 'finance_bep' },
+      { cat: '💰 資産・ビジネス戦略', icon: '🚀', title: 'ゼロ円起業・ビジネスモデル生成器', desc: 'あなたの得意分野や興味を入力すると、初期費用0円で始められる革新的な収益モデルを3案構築します。', mode: 'ai_biz' },
+      { cat: '💰 資産・ビジネス戦略', icon: '🎯', title: '価格設定（プライシング）心理最適化', desc: '売りたいサービスの内容から、顧客が思わず買いたくなる価格帯と松竹梅プランを設計します。', mode: 'ai_biz' },
+      { cat: '💰 資産・ビジネス戦略', icon: '📊', title: '競合他社を出し抜くブルーオーシャン発見機', desc: '既存の市場名を入れると、ライバルが気づいていない「空白の勝ち筋」を逆説的に提案します。', mode: 'ai_biz' },
+      { cat: '💰 資産・ビジネス戦略', icon: '🤝', title: '投資家向け30秒エレベーターピッチ生成', desc: 'アイデアの核を入力すると、投資家の心を掴む超洗練されたプレゼン台本を組み立てます。', mode: 'ai_biz' },
+      { cat: '💰 資産・ビジネス戦略', icon: '💳', title: 'キャッシュフロー破綻リスク診断AI', desc: '手元資金と毎月の支出から、会社やプロジェクトが生き残れる限界月数（ランウェイ）を計算します。', mode: 'finance_bep' },
+      { cat: '💰 資産・ビジネス戦略', icon: '🌐', title: 'グローバル市場スケール戦略エンジン', desc: '日本発のサービスを世界市場へ展開する際のローカライズ戦略と優先エリアを分析します。', mode: 'ai_biz' },
+      { cat: '💰 資産・ビジネス戦略', icon: '🔥', title: 'バイラル拡散（口コミ指数）予測AI', desc: '企画内容を入力すると、SNSで自然拡散する「Kファクター（拡散係数）」を高める仕掛けを提案します。', mode: 'ai_biz' },
+      { cat: '💰 資産・ビジネス戦略',
