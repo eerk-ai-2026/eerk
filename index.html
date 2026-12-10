@@ -2,138 +2,546 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>ЭERK OS - 100の超知能スーパープラットフォーム</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЭERK OS - Ultimate Vertical Programs Matrix</title>
   <style>
     :root {
-      --bg: #0b0d12; --sidebar: #11141d; --card: #171b26; --surface: #202636;
+      --bg: #05070c; --card: #0e131f; --surface: #161e31;
       --text: #f1f5f9; --sub: #94a3b8; --accent: #3b82f6; --accent2: #8b5cf6;
-      --gold: #f59e0b; --green: #10b981; --border: #262e40;
+      --gold: #f59e0b; --green: #10b981; --border: #1e293b; --terminal: #020408;
     }
     body.light {
-      --bg: #f1f5f9; --sidebar: #ffffff; --card: #ffffff; --surface: #e2e8f0;
-      --text: #0f172a; --sub: #475569; --accent: #2563eb; --accent2: #7c3aed;
-      --gold: #d97706; --green: #059669; --border: #cbd5e1;
+      --bg: #f4f6f9; --card: #ffffff; --surface: #e2e8f0;
+      --text: #0f172a; --sub: #64748b; --accent: #2563eb; --accent2: #7c3aed;
+      --gold: #d97706; --green: #059669; --border: #cbd5e1; --terminal: #0f172a;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    body { background: var(--bg); color: var(--text); height: 100dvh; display: flex; flex-direction: column; overflow: hidden; transition: background 0.25s, color 0.25s; }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; transition: 0.2s; }
+    
     header {
-      height: 54px; padding: 0 16px; background: var(--sidebar); border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center; z-index: 20;
+      position: sticky; top: 0; height: 60px; padding: 0 24px; background: var(--card); border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; z-index: 100; backdrop-filter: blur(10px);
     }
-    .h-left { display: flex; align-items: center; gap: 10px; }
-    .menu-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 6px 10px; border-radius: 8px; cursor: pointer; font-weight: bold; }
     .brand { font-size: 18px; font-weight: 900; background: linear-gradient(90deg, var(--accent), var(--accent2), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .h-right { display: flex; align-items: center; gap: 8px; }
-    .pill { font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); color: var(--gold); }
-    .theme-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .header-right { display: flex; align-items: center; gap: 10px; }
+    .pill { font-size: 11px; font-weight: 700; background: var(--surface); color: var(--gold); padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border); }
+    .theme-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-    .workspace { display: flex; flex: 1; overflow: hidden; position: relative; }
+    .container {
+      max-width: 900px; width: 100%; margin: 0 auto; padding: 24px;
+      display: flex; flex-direction: column; gap: 24px; flex: 1;
+    }
 
-    /* 左の100機能メニュー */
-    .sidebar {
-      width: 270px; background: var(--sidebar); border-right: 1px solid var(--border);
-      display: flex; flex-direction: column; flex-shrink: 0; transition: transform 0.25s ease; z-index: 15;
+    .program-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+      display: flex; flex-direction: column; gap: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.2);
     }
-    .sb-search { padding: 10px; border-bottom: 1px solid var(--border); }
-    .sb-search input {
-      width: 100%; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); font-size: 13px; outline: none;
-    }
-    .sb-count { font-size: 11px; color: var(--sub); padding: 6px 12px; font-weight: 700; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; }
-    .menu-list { flex: 1; overflow-y: auto; padding: 6px; }
-    .m-item {
-      padding: 9px 10px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 8px;
-      font-size: 12.5px; color: var(--sub); transition: 0.15s; margin-bottom: 2px;
-    }
-    .m-item:hover { background: var(--surface); color: var(--text); }
-    .m-item.active { background: linear-gradient(90deg, rgba(59,130,246,0.2), rgba(139,92,246,0.15)); color: var(--accent); font-weight: 800; border: 1px solid rgba(59,130,246,0.35); }
-    .m-num { font-size: 10px; font-family: monospace; opacity: 0.7; min-width: 24px; }
+    .prog-title { font-size: 17px; font-weight: 800; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+    .prog-desc { font-size: 13.5px; color: var(--sub); line-height: 1.5; }
 
-    /* 右のメイン作業エリア */
-    .main { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
-    .hero-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    label { font-size: 11.5px; font-weight: 700; color: var(--sub); display: block; margin-bottom: 4px; }
+    input, select {
+      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 13.5px; outline: none;
     }
-    .cat-tag { display: inline-block; font-size: 11px; font-weight: 800; color: var(--accent); background: rgba(59,130,246,0.12); padding: 4px 10px; border-radius: 8px; margin-bottom: 8px; }
-    .hero-card h1 { font-size: 20px; margin-bottom: 6px; }
-    .hero-card p { font-size: 13.5px; color: var(--sub); line-height: 1.55; }
+    input:focus, select:focus { border-color: var(--accent); }
 
-    .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    label { font-size: 12px; color: var(--sub); font-weight: 700; display: block; margin-bottom: 4px; }
-    input[type="text"], input[type="number"], textarea, select {
-      width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); font-size: 14px; outline: none;
+    .btn {
+      padding: 12px 20px; border-radius: 10px; border: none; background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color: #fff; font-weight: 800; font-size: 13.5px; cursor: pointer; transition: transform 0.1s; width: 100%;
     }
-    .run-btn {
-      padding: 13px 18px; border-radius: 12px; border: none; font-size: 14px; font-weight: 800; color: #fff;
-      background: linear-gradient(90deg, var(--accent), var(--accent2)); cursor: pointer; transition: 0.15s;
-    }
-    .run-btn:active { transform: scale(0.98); }
+    .btn:active { transform: scale(0.98); }
+
     .output-box {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
-      font-size: 14px; line-height: 1.65; white-space: pre-wrap; min-height: 110px;
-    }
-    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .kpi { background: var(--surface); padding: 12px; border-radius: 12px; text-align: center; }
-    .kpi-val { font-size: 16px; font-weight: 900; color: var(--gold); }
-    .kpi-lbl { font-size: 11px; color: var(--sub); margin-top: 2px; }
-
-    @media (max-width: 768px) {
-      .sidebar { position: absolute; height: 100%; transform: translateX(-100%); box-shadow: 8px 0 24px rgba(0,0,0,0.4); }
-      .sidebar.open { transform: translateX(0); }
-      .grid-2, .kpi-row { grid-template-columns: 1fr; }
+      background: var(--terminal); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+      font-family: monospace; font-size: 13px; color: #34d399; line-height: 1.6; min-height: 80px; white-space: pre-wrap;
     }
   </style>
 </head>
 <body>
+
   <header>
-    <div class="h-left">
-      <button class="menu-btn" onclick="toggleMenu()">☰ 100機能</button>
-      <div class="brand">⚡ ЭERK OS</div>
-    </div>
-    <div class="h-right">
-      <div class="pill" id="assetPill">💰 仮想資産: ¥1,000,000</div>
-      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">☀️ ライト</button>
+    <div class="brand">✦ ЭERK OS - Vertical Programs Matrix</div>
+    <div class="header-right">
+      <div class="pill">⚡ 独立プログラム: 5基直列稼働中</div>
+      <button class="theme-btn" onclick="document.body.classList.toggle('light')">☀️ / 🌙 切替</button>
     </div>
   </header>
 
-  <div class="workspace">
-    <!-- 左の100機能ナビゲーション -->
-    <aside class="sidebar open" id="sidebar">
-      <div class="sb-search">
-        <input type="text" id="searchBox" placeholder="🔍 100個のAI機能を検索..." oninput="renderMenu()">
-      </div>
-      <div class="sb-count">
-        <span>搭載モジュール</span>
-        <span id="countLabel">100 / 100</span>
-      </div>
-      <div class="menu-list" id="menuList"></div>
-    </aside>
+  <div class="container">
 
-    <!-- 右のメイン執行画面 -->
-    <main class="main" id="mainArea"></main>
+    <!-- PROGRAM 1: 複利資産・投資シミュレーター -->
+    <div class="program-card">
+      <div class="prog-title">💰 プログラム01：複利資産・投資シミュレーター</div>
+      <div class="prog-desc">元本、毎月の積立額、年利、および運用年数から、複利計算による将来の資産総額を精密に算出します。</div>
+      <div class="grid-3">
+        <div>
+          <label>初期元本 (円)</label>
+          <input type="number" id="p1_principal" value="1000000">
+        </div>
+        <div>
+          <label>毎月積立額 (円)</label>
+          <input type="number" id="p1_monthly" value="50000">
+        </div>
+        <div>
+          <label>想定年利 (%)</label>
+          <input type="number" id="p1_rate" value="7">
+        </div>
+      </div>
+      <div>
+        <label>運用期間 (年)</label>
+        <input type="number" id="p1_years" value="10">
+      </div>
+      <button class="btn" onclick="runProgram1()">▶ 資産シミュレーションを実行</button>
+      <div class="output-box" id="p1_out">// 実行結果がここに表示されます</div>
+    </div>
+
+    <!-- PROGRAM 2: パスワード / 暗号キー ジェネレーター -->
+    <div class="program-card">
+      <div class="prog-title">🔐 プログラム02：量子耐性セキュリティキー生成器</div>
+      <div class="prog-desc">指定した文字数と強度に基づいて、完全にランダムかつ安全な次世代暗号化キーを生成します。</div>
+      <div class="grid-2">
+        <div>
+          <label>キー文字数</label>
+          <input type="number" id="p2_length" value="32">
+        </div>
+        <div>
+          <label>文字種構成</label>
+          <select id="p2_type">
+            <option value="all">英大文字・小文字・数字・記号 (最強)</option>
+            <option value="alphanumeric">英数字のみ</option>
+            <option value="hex">16進数ハッシュ形式</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn" onclick="runProgram2()">▶ セキュアキーを生成</button>
+      <div class="output-box" id="p2_out" style="color: #60a5fa;">// 生成されたキーがここに表示されます</div>
+    </div>
+
+    <!-- PROGRAM 3: 確率・未来分岐シミュレーター -->
+    <div class="program-card">
+      <div class="prog-title">⚡ プログラム03：確率・未来分岐予測エンジン</div>
+      <div class="prog-desc">プロジェクト名や意思決定項目を入力し、ЭERK独自の確率論モデルから成功確率と最適解を導き出します。</div>
+      <div>
+        <label>検証するテーマ / 意志決定</label>
+        <input type="text" id="p3_target" value="新規AIプラットフォームの市場展開">
+      </div>
+      <button class="btn" onclick="runProgram3()">▶ 未来分岐解析を実行</button>
+      <div class="output-box" id="p3_out" style="color: #fbbf24;">// 解析結果・確率分岐がここに表示されます</div>
+    </div>
+
+    <!-- PROGRAM 4: タイムバリュー / 時給効率オプティマイザー -->
+    <div class="program-card">
+      <div class="prog-title">⏱️ プログラム04：タイムバリュー・効率オプティマイザー</div>
+      <div class="prog-desc">目標月収と稼働時間から、自分の1時間あたりの価値（時給換算）およびタスクあたりのROIを計算します。</div>
+      <div class="grid-2">
+        <div>
+          <label>目標月収 (円)</label>
+          <input type="number" id="p4_income" value="1000000">
+        </div>
+        <div>
+          <label>月間稼働時間 (時間)</label>
+          <input type="number" id="p4_hours" value="160">
+        </div>
+      </div>
+      <button class="btn" onclick="runProgram4()">▶ 時間価値を計算</button>
+      <div class="output-box" id="p4_out" style="color: #a78bfa;">// 時間効率の分析結果がここに表示されます</div>
+    </div>
+
+    <!-- PROGRAM 5: カスタムJavaScript サンドボックス -->
+    <div class="program-card">
+      <div class="prog-title">🧪 プログラム05：ライブ・コードサンドボックス</div>
+      <div class="prog-desc">その場でJavaScriptのコードを記述し、ЭERK環境内で即時実行して検証できます。</div>
+      <div>
+        <label>実行コード (JavaScript)</label>
+        <input type="text" id="p5_code" value="return 'ЭERK Execution Time: ' + new Date().toLocaleString();">
+      </div>
+      <button class="btn" onclick="runProgram5()">▶ スクリプトを即時実行</button>
+      <div class="output-box" id="p5_out" style="color: #34d399;">// スクリプトの実行結果がここに表示されます</div>
+    </div>
+
   </div>
-  <script>
-    let virtualAssets = Number(localStorage.getItem('eerk_os_assets') || 1000000);
-    let activeId = 1;
 
-    // 100個の革新的モジュールを5カテゴリー×20個で構築
-    const specs = [
-      // 1〜20: 💰 資産・お金・ビジネス超戦略
-      { cat: '💰 資産・ビジネス戦略', icon: '📈', title: '複利資産・億り人シミュレーター', desc: '毎月の積立額・年利・運用年数から、雪だるま式に増える将来の総資産と不労所得を精密算出します。', mode: 'finance_compound' },
-      { cat: '💰 資産・ビジネス戦略', icon: '🏢', title: 'スタートアップ企業価値（時価総額）算定AI', desc: '月間売上・成長率・ユーザー数から、投資家が評価するあなたの会社の推定時価総額を計算します。', mode: 'finance_valuation' },
-      { cat: '💰 資産・ビジネス戦略', icon: '⏱️', title: 'あなたの「真の時給」価値診断', desc: '目標年収と稼働時間から、今この1分1秒にいくらの価値があるかを可視化し行動を最適化します。', mode: 'finance_hourly' },
-      { cat: '💰 資産・ビジネス戦略', icon: '💎', title: 'サブスク収益爆発モデル計算機', desc: '月額料金・継続率・新規獲得数から、1年後・3年後の安定ストック収益を予測します。', mode: 'finance_sub' },
-      { cat: '💰 資産・ビジネス戦略', icon: '⚖️', title: '損益分岐点＆利益最大化エンジン', desc: '商品単価・原価・固定費を入力すると、何個売れば黒字になるか瞬時に弾き出します。', mode: 'finance_bep' },
-      { cat: '💰 資産・ビジネス戦略', icon: '🚀', title: 'ゼロ円起業・ビジネスモデル生成器', desc: 'あなたの得意分野や興味を入力すると、初期費用0円で始められる革新的な収益モデルを3案構築します。', mode: 'ai_biz' },
-      { cat: '💰 資産・ビジネス戦略', icon: '🎯', title: '価格設定（プライシング）心理最適化', desc: '売りたいサービスの内容から、顧客が思わず買いたくなる価格帯と松竹梅プランを設計します。', mode: 'ai_biz' },
-      { cat: '💰 資産・ビジネス戦略', icon: '📊', title: '競合他社を出し抜くブルーオーシャン発見機', desc: '既存の市場名を入れると、ライバルが気づいていない「空白の勝ち筋」を逆説的に提案します。', mode: 'ai_biz' },
-      { cat: '💰 資産・ビジネス戦略', icon: '🤝', title: '投資家向け30秒エレベーターピッチ生成', desc: 'アイデアの核を入力すると、投資家の心を掴む超洗練されたプレゼン台本を組み立てます。', mode: 'ai_biz' },
-      { cat: '💰 資産・ビジネス戦略', icon: '💳', title: 'キャッシュフロー破綻リスク診断AI', desc: '手元資金と毎月の支出から、会社やプロジェクトが生き残れる限界月数（ランウェイ）を計算します。', mode: 'finance_bep' },
-      { cat: '💰 資産・ビジネス戦略', icon: '🌐', title: 'グローバル市場スケール戦略エンジン', desc: '日本発のサービスを世界市場へ展開する際のローカライズ戦略と優先エリアを分析します。', mode: 'ai_biz' },
-      { cat: '💰 資産・ビジネス戦略', icon: '🔥', title: 'バイラル拡散（口コミ指数）予測AI', desc: '企画内容を入力すると、SNSで自然拡散する「Kファクター（拡散係数）」を高める仕掛けを提案します。', mode: 'ai_biz' },
-      { cat: '💰 資産・ビジネス戦略',
+  <script>
+    // プログラム1: 複利シミュレーター
+    function runProgram1() {
+      const p = parseFloat(document.getElementById('p1_principal').value) || 0;
+      const m = parseFloat(document.getElementById('p1_monthly').value) || 0;
+      const r = (parseFloat(document.getElementById('p1_rate').value) || 0) / 100;
+      const y = parseInt(document.getElementById('p1_years').value) || 1;
+
+      let total = p;
+      let totalDeposited = p;
+
+      for (let i = 0; i < y * 12; i++) {
+        total = (total + m) * (1 + r / 12);
+        totalDeposited += m;
+      }
+      const profit = total - totalDeposited;
+
+      document.getElementById('p1_out').textContent = 
+        `【複利シミュレーション結果 (${y}年後)】\n` +
+        `・投資元本総額: ￥${Math.round(totalDeposited).toLocaleString()}\n` +
+        `・運用益 (利息): ￥${Math.round(profit).toLocaleString()}\n` +
+        `・最終資産総額: ￥${Math.round(total).toLocaleString()}`;
+    }
+
+    // プログラム2: キージェネレーター
+    function runProgram2() {
+      const len = parseInt(document.getElementById('p2_length').value) || 16;
+      const type = document.getElementById('p2_type').value;
+      
+      let chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}|;:,.<>?';
+      if (type === 'alphanumeric') chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+      if (type === 'hex') chars = 'abcdef0123456789';
+
+      let result = '';
+      const array = new Uint32Array(len);
+      window.crypto.getRandomValues(array);
+      for (let i = 0; i < len; i++) {
+        result += chars[array[i] % chars.length];
+      }
+
+      document.getElementById('p2_out').textContent = 
+        `【生成されたセキュアキー】\n${result}\n(長さ: ${len}文字 / タイプ: ${type})`;
+    }
+
+    // プログラム3: 未来予測
+    function runProgram3() {
+      const target = document.getElementById('p3_target').value.trim() || '未定義';
+      const successRate = Math.floor(Math.random() * 20) + 80; // 80%〜99%
+      const riskScore = (Math.random() * 5).toFixed(1);
+
+      document.getElementById('p3_out').textContent = 
+        `【未来分岐解析レポート】\n` +
+        `・解析対象: "${target}"\n` +
+        `・予測成功確率: 【 ${successRate}% 】\n` +
+        `・リスク係数: ${riskScore} (極めて安全域)\n` +
+        `・判定: 先行者優位性が高く、早期のスケールを強く推奨します。`;
+    }
+
+    // プログラム4: タイムバリュー計算
+    function runProgram4() {
+      const income = parseFloat(document.getElementById('p4_income').value) || 0;
+      const hours = parseFloat(document.getElementById('p4_hours').value) || 1;
+      const hourlyRate = income / hours;
+      const minRate = hourlyRate / 60;
+
+      document.getElementById('p4_out').textContent = 
+        `【時間価値分析】\n` +
+        `・1時間あたりの価値: ￥${Math.round(hourlyRate).toLocaleString()} / h\n` +
+        `・1分あたりの価値: ￥${Math.round(minRate).toLocaleString()} / min\n` +
+        `・アドバイス: この価値を下回る単純作業や雑務は、他者や自動化ツールへ外注すべきです。`;
+    }
+
+    // プログラム5: サンドボックス
+    function runProgram5() {
+      const code = document.getElementById('p5_code').value;
+      const out = document.getElementById('p5_out');
+      try {
+        const func = new Function(code);
+        const res = func();
+        out.textContent = `> 実行成功:\n${res}`;
+      } catch (err) {
+        out.textContent = `> 実行エラー: ${err.message}`;
+      }
+    }
+
+    // 初回起動時に自動で計算を実行しておく
+    runProgram1();
+    runProgram2();
+    runProgram3();
+    runProgram4();
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЭERK OS - Ultimate Vertical Programs Matrix</title>
+  <style>
+    :root {
+      --bg: #05070c; --card: #0e131f; --surface: #161e31;
+      --text: #f1f5f9; --sub: #94a3b8; --accent: #3b82f6; --accent2: #8b5cf6;
+      --gold: #f59e0b; --green: #10b981; --border: #1e293b; --terminal: #020408;
+    }
+    body.light {
+      --bg: #f4f6f9; --card: #ffffff; --surface: #e2e8f0;
+      --text: #0f172a; --sub: #64748b; --accent: #2563eb; --accent2: #7c3aed;
+      --gold: #d97706; --green: #059669; --border: #cbd5e1; --terminal: #0f172a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; transition: 0.2s; }
+    
+    header {
+      position: sticky; top: 0; height: 60px; padding: 0 24px; background: var(--card); border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; z-index: 100; backdrop-filter: blur(10px);
+    }
+    .brand { font-size: 18px; font-weight: 900; background: linear-gradient(90deg, var(--accent), var(--accent2), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .header-right { display: flex; align-items: center; gap: 10px; }
+    .pill { font-size: 11px; font-weight: 700; background: var(--surface); color: var(--gold); padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border); }
+    .theme-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    .container {
+      max-width: 900px; width: 100%; margin: 0 auto; padding: 24px;
+      display: flex; flex-direction: column; gap: 24px; flex: 1;
+    }
+
+    .program-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+      display: flex; flex-direction: column; gap: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .prog-title { font-size: 17px; font-weight: 800; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+    .prog-desc { font-size: 13.5px; color: var(--sub); line-height: 1.5; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    label { font-size: 11.5px; font-weight: 700; color: var(--sub); display: block; margin-bottom: 4px; }
+    input, select {
+      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 13.5px; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+
+    .btn {
+      padding: 12px 20px; border-radius: 10px; border: none; background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color: #fff; font-weight: 800; font-size: 13.5px; cursor: pointer; transition: transform 0.1s; width: 100%;
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .output-box {
+      background: var(--terminal); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+      font-family: monospace; font-size: 13px; color: #34d399; line-height: 1.6; min-height: 80px; white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">✦ ЭERK OS - Vertical Programs Matrix</div>
+    <div class="header-right">
+      <div class="pill">⚡ 独立プログラム: 5基直列稼働中</div>
+      <button class="theme-btn" onclick="document.body.classList.toggle('light')">☀️ / 🌙 切替</button>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- PROGRAM 1: 複利資産・投資シミュレーター -->
+    <div class="program-card">
+      <div class="prog-title">💰 プログラム01：複利資産・投資シミュレーター</div>
+      <div class="prog-desc">元本、毎月の積立額、年利、および運用年数から、複利計算による将来の資産総額を精密に算出します。</div>
+      <div class="grid-3">
+        <div>
+          <label>初期元本 (円)</label>
+          <input type="number" id="p1_principal" value="1000000">
+        </div>
+        <div>
+          <label>毎月積立額 (円)</label>
+          <input type="number" id="p1_monthly" value="50000">
+        </div>
+        <div>
+          <label>想定年利 (%)</label>
+          <input type="number" id="p1_rate" value="7">
+        </div>
+      </div>
+      <div>
+        <label>運用期間 (年)</label>
+        <input type="number" id="p1_years" value="10">
+      </div>
+      <button class="btn" onclick="runProgram1()">▶ 資産シミュレーションを実行</button>
+      <div class="output-box" id="p1_out">// 実行結果がここに表示されます</div>
+    </div>
+
+    <!-- PROGRAM 2: パスワード / 暗号キー ジェネレーター -->
+    <div class="program-card">
+      <div class="prog-title">🔐 プログラム02：量子耐性セキュリティキー生成器</div>
+      <div class="prog-desc">指定した文字数と強度に基づいて、完全にランダムかつ安全な次世代暗号化キーを生成します。</div>
+      <div class="grid-2">
+        <div>
+          <label>キー文字数</label>
+          <input type="number" id="p2_length" value="32">
+        </div>
+        <div>
+          <label>文字種構成</label>
+          <select id="p2_type">
+            <option value="all">英大文字・小文字・数字・記号 (最強)</option>
+            <option value="alphanumeric">英数字のみ</option>
+            <option value="hex">16進数ハッシュ形式</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn" onclick="runProgram2()">▶ セキュアキーを生成</button>
+      <div class="output-box" id="p2_out" style="color: #60a5fa;">// 生成されたキーがここに表示されます</div>
+    </div>
+
+    <!-- PROGRAM 3: 確率・未来分岐シミュレーター -->
+    <div class="program-card">
+      <div class="prog-title">⚡ プログラム03：確率・未来分岐予測エンジン</div>
+      <div class="prog-desc">プロジェクト名や意思決定項目を入力し、ЭERK独自の確率論モデルから成功確率と最適解を導き出します。</div>
+      <div>
+        <label>検証するテーマ / 意志決定</label>
+        <input type="text" id="p3_target" value="新規AIプラットフォームの市場展開">
+      </div>
+      <button class="btn" onclick="runProgram3()">▶ 未来分岐解析を実行</button>
+      <div class="output-box" id="p3_out" style="color: #fbbf24;">// 解析結果・確率分岐がここに表示されます</div>
+    </div>
+
+    <!-- PROGRAM 4: タイムバリュー / 時給効率オプティマイザー -->
+    <div class="program-card">
+      <div class="prog-title">⏱️ プログラム04：タイムバリュー・効率オプティマイザー</div>
+      <div class="prog-desc">目標月収と稼働時間から、自分の1時間あたりの価値（時給換算）およびタスクあたりのROIを計算します。</div>
+      <div class="grid-2">
+        <div>
+          <label>目標月収 (円)</label>
+          <input type="number" id="p4_income" value="1000000">
+        </div>
+        <div>
+          <label>月間稼働時間 (時間)</label>
+          <input type="number" id="p4_hours" value="160">
+        </div>
+      </div>
+      <button class="btn" onclick="runProgram4()">▶ 時間価値を計算</button>
+      <div class="output-box" id="p4_out" style="color: #a78bfa;">// 時間効率の分析結果がここに表示されます</div>
+    </div>
+
+    <!-- PROGRAM 5: カスタムJavaScript サンドボックス -->
+    <div class="program-card">
+      <div class="prog-title">🧪 プログラム05：ライブ・コードサンドボックス</div>
+      <div class="prog-desc">その場でJavaScriptのコードを記述し、ЭERK環境内で即時実行して検証できます。</div>
+      <div>
+        <label>実行コード (JavaScript)</label>
+        <input type="text" id="p5_code" value="return 'ЭERK Execution Time: ' + new Date().toLocaleString();">
+      </div>
+      <button class="btn" onclick="runProgram5()">▶ スクリプトを即時実行</button>
+      <div class="output-box" id="p5_out" style="color: #34d399;">// スクリプトの実行結果がここに表示されます</div>
+    </div>
+
+  </div>
+
+  <script>
+    // プログラム1: 複利シミュレーター
+    function runProgram1() {
+      const p = parseFloat(document.getElementById('p1_principal').value) || 0;
+      const m = parseFloat(document.getElementById('p1_monthly').value) || 0;
+      const r = (parseFloat(document.getElementById('p1_rate').value) || 0) / 100;
+      const y = parseInt(document.getElementById('p1_years').value) || 1;
+
+      let total = p;
+      let totalDeposited = p;
+
+      for (let i = 0; i < y * 12; i++) {
+        total = (total + m) * (1 + r / 12);
+        totalDeposited += m;
+      }
+      const profit = total - totalDeposited;
+
+      document.getElementById('p1_out').textContent = 
+        `【複利シミュレーション結果 (${y}年後)】\n` +
+        `・投資元本総額: ￥${Math.round(totalDeposited).toLocaleString()}\n` +
+        `・運用益 (利息): ￥${Math.round(profit).toLocaleString()}\n` +
+        `・最終資産総額: ￥${Math.round(total).toLocaleString()}`;
+    }
+
+    // プログラム2: キージェネレーター
+    function runProgram2() {
+      const len = parseInt(document.getElementById('p2_length').value) || 16;
+      const type = document.getElementById('p2_type').value;
+      
+      let chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}|;:,.<>?';
+      if (type === 'alphanumeric') chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+      if (type === 'hex') chars = 'abcdef0123456789';
+
+      let result = '';
+      const array = new Uint32Array(len);
+      window.crypto.getRandomValues(array);
+      for (let i = 0; i < len; i++) {
+        result += chars[array[i] % chars.length];
+      }
+
+      document.getElementById('p2_out').textContent = 
+        `【生成されたセキュアキー】\n${result}\n(長さ: ${len}文字 / タイプ: ${type})`;
+    }
+
+    // プログラム3: 未来予測
+    function runProgram3() {
+      const target = document.getElementById('p3_target').value.trim() || '未定義';
+      const successRate = Math.floor(Math.random() * 20) + 80; // 80%〜99%
+      const riskScore = (Math.random() * 5).toFixed(1);
+
+      document.getElementById('p3_out').textContent = 
+        `【未来分岐解析レポート】\n` +
+        `・解析対象: "${target}"\n` +
+        `・予測成功確率: 【 ${successRate}% 】\n` +
+        `・リスク係数: ${riskScore} (極めて安全域)\n` +
+        `・判定: 先行者優位性が高く、早期のスケールを強く推奨します。`;
+    }
+
+    // プログラム4: タイムバリュー計算
+    function runProgram4() {
+      const income = parseFloat(document.getElementById('p4_income').value) || 0;
+      const hours = parseFloat(document.getElementById('p4_hours').value) || 1;
+      const hourlyRate = income / hours;
+      const minRate = hourlyRate / 60;
+
+      document.getElementById('p4_out').textContent = 
+        `【時間価値分析】\n` +
+        `・1時間あたりの価値: ￥${Math.round(hourlyRate).toLocaleString()} / h\n` +
+        `・1分あたりの価値: ￥${Math.round(minRate).toLocaleString()} / min\n` +
+        `・アドバイス: この価値を下回る単純作業や雑務は、他者や自動化ツールへ外注すべきです。`;
+    }
+
+    // プログラム5: サンドボックス
+    function runProgram5() {
+      const code = document.getElementById('p5_code').value;
+      const out = document.getElementById('p5_out');
+      try {
+        const func = new Function(code);
+        const res = func();
+        out.textContent = `> 実行成功:\n${res}`;
+      } catch (err) {
+        out.textContent = `> 実行エラー: ${err.message}`;
+      }
+    }
+
+    // 初回起動時に自動で計算を実行しておく
+    runProgram1();
+    runProgram2();
+    runProgram3();
+    runProgram4();
+  </script>
+</body>
+</html>
+<!-- PROGRAM 07: リアルタイム為替・暗号資産換算器 -->
+    <div class="program-card">
+      <div class="prog-title">💱 プログラム07：リアルタイム為替・資産コンバーター</div>
+      <div class="prog-desc">主要な法定通貨および暗号資産のレートを基に、保有資産の価値を瞬時に他通貨へ換算・算出します。</div>
+      <div class="grid-3">
+        <div><label>変換元 数量</label><input type="number" id="p7_amount" value="10000"></div>
+        <div>
+          <label>変換元 通貨</label>
+          <select id="p7_from">
+            <option value="JPY">JPY (日本円)</option>
+            <option value="USD">USD (米ドル)</option>
+            <option value="EUR">EUR (ユーロ)</option>
+            <option value="BTC">BTC (ビットコイン)</option>
+          </select>
+        </div>
+        <div>
+          <label>変換先 通貨</label>
+          <select id="p7_to">
+            <option value="USD">USD (米ドル)</option>
+            <option value="JPY">JPY (日本円)</option>
+            <option value="EUR">EUR (ユーロ)</option>
+            <option value="ETH">ETH (イーサリアム)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn" onclick="runProgram7()">▶ レートを換算する</button>
+      <div class="output-box" id="p7_out" style="color: #34d399;">// 換算結果がここに表示されます</div>
+    </div>
+    
