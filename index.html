@@ -3,545 +3,337 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ЭERK OS - Ultimate Vertical Programs Matrix</title>
+  <title>ЭERK - Cyber Architecture Interface</title>
   <style>
     :root {
-      --bg: #05070c; --card: #0e131f; --surface: #161e31;
-      --text: #f1f5f9; --sub: #94a3b8; --accent: #3b82f6; --accent2: #8b5cf6;
-      --gold: #f59e0b; --green: #10b981; --border: #1e293b; --terminal: #020408;
+      --bg: #030509;
+      --card-bg: rgba(14, 19, 31, 0.75);
+      --card-border: rgba(59, 130, 246, 0.2);
+      --text: #f1f5f9;
+      --sub-text: #94a3b8;
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.3);
+      --accent2: #8b5cf6;
+      --gold: #f59e0b;
+      --terminal-bg: #020305;
+      --terminal-text: #34d399;
     }
-    body.light {
-      --bg: #f4f6f9; --card: #ffffff; --surface: #e2e8f0;
-      --text: #0f172a; --sub: #64748b; --accent: #2563eb; --accent2: #7c3aed;
-      --gold: #d97706; --green: #059669; --border: #cbd5e1; --terminal: #0f172a;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; transition: 0.2s; }
     
-    header {
-      position: sticky; top: 0; height: 60px; padding: 0 24px; background: var(--card); border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center; z-index: 100; backdrop-filter: blur(10px);
+    body.light {
+      --bg: #f1f5f9;
+      --card-bg: rgba(255, 255, 255, 0.85);
+      --card-border: rgba(37, 99, 235, 0.2);
+      --text: #0f172a;
+      --sub-text: #64748b;
+      --accent: #2563eb;
+      --accent-glow: rgba(37, 99, 235, 0.2);
+      --accent2: #7c3aed;
+      --gold: #d97706;
+      --terminal-bg: #0f172a;
+      --terminal-text: #38bdf8;
     }
-    .brand { font-size: 18px; font-weight: 900; background: linear-gradient(90deg, var(--accent), var(--accent2), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .header-right { display: flex; align-items: center; gap: 10px; }
-    .pill { font-size: 11px; font-weight: 700; background: var(--surface); color: var(--gold); padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border); }
-    .theme-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-    .container {
-      max-width: 900px; width: 100%; margin: 0 auto; padding: 24px;
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+      /* 近未来的な背景グリッドの演出 */
+      background-image: 
+        linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+
+    /* ヘルパー・トップナビ */
+    header {
+      position: sticky; top: 0; height: 64px; padding: 0 32px;
+      background: var(--card-bg); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--card-border);
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 1000; box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .brand-area { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      font-size: 20px; font-weight: 900; letter-spacing: 1px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 20px var(--accent-glow);
+    }
+    .brand-tag { font-size: 10px; font-weight: 700; background: rgba(59, 130, 246, 0.1); color: var(--accent); padding: 3px 8px; border-radius: 6px; border: 1px solid var(--card-border); }
+
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+    .status-pill { font-size: 11px; font-weight: 700; background: rgba(16, 185, 129, 0.1); color: #34d399; padding: 6px 14px; border-radius: 20px; border: 1px solid rgba(16, 185, 129, 0.2); display: flex; align-items: center; gap: 6px; }
+    .status-pill::before { content: ''; width: 6px; height: 6px; background: #34d399; border-radius: 50%; box-shadow: 0 0 8px #34d399; }
+    
+    .theme-btn {
+      background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text);
+      padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    .theme-btn:hover { border-color: var(--accent); box-shadow: 0 0 12px var(--accent-glow); }
+
+    /* メイン縦長コンテナ */
+    .matrix-container {
+      max-width: 960px; width: 100%; margin: 0 auto; padding: 32px 20px;
       display: flex; flex-direction: column; gap: 24px; flex: 1;
     }
 
-    .program-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
-      display: flex; flex-direction: column; gap: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    /* スタートアップ・インフォカード */
+    .welcome-card {
+      background: var(--card-bg); backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border); border-radius: 20px; padding: 32px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25); position: relative; overflow: hidden;
     }
-    .prog-title { font-size: 17px; font-weight: 800; color: var(--accent); display: flex; align-items: center; gap: 8px; }
-    .prog-desc { font-size: 13.5px; color: var(--sub); line-height: 1.5; }
+    .welcome-card::after {
+      content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2));
+    }
+    .welcome-title { font-size: 22px; font-weight: 800; margin-bottom: 8px; color: var(--text); }
+    .welcome-desc { font-size: 14px; color: var(--sub-text); line-height: 1.6; }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
-    label { font-size: 11.5px; font-weight: 700; color: var(--sub); display: block; margin-bottom: 4px; }
-    input, select {
-      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--text); font-size: 13.5px; outline: none;
+    /* プログラムカードの基本スタイル（ここから下にプログラムを縦に継ぎ足していく） */
+    .program-card {
+      background: var(--card-bg); backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border); border-radius: 20px; padding: 28px;
+      display: flex; flex-direction: column; gap: 18px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    input:focus, select:focus { border-color: var(--accent); }
+    .program-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 12px 40px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    .prog-header { display: flex; justify-content: space-between; align-items: center; }
+    .prog-title { font-size: 18px; font-weight: 800; color: var(--accent); display: flex; align-items: center; gap: 10px; }
+    .prog-badge { font-size: 10px; font-weight: 700; background: rgba(59, 130, 246, 0.1); color: var(--sub-text); padding: 4px 10px; border-radius: 6px; border: 1px solid var(--card-border); }
+    .prog-desc { font-size: 13.5px; color: var(--sub-text); line-height: 1.6; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+
+    label { font-size: 11.5px; font-weight: 700; color: var(--sub-text); display: block; margin-bottom: 6px; letter-spacing: 0.5px; }
+    
+    input, select {
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--card-border);
+      background: var(--bg); color: var(--text); font-size: 14px; outline: none; transition: 0.2s;
+    }
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
 
     .btn {
-      padding: 12px 20px; border-radius: 10px; border: none; background: linear-gradient(90deg, var(--accent), var(--accent2));
-      color: #fff; font-weight: 800; font-size: 13.5px; cursor: pointer; transition: transform 0.1s; width: 100%;
+      padding: 13px 24px; border-radius: 12px; border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff; font-weight: 800; font-size: 14px; cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.2s ease; width: 100%;
+      box-shadow: 0 4px 15px var(--accent-glow);
     }
     .btn:active { transform: scale(0.98); }
+    .btn:hover { box-shadow: 0 6px 20px var(--accent-glow); }
 
     .output-box {
-      background: var(--terminal); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
-      font-family: monospace; font-size: 13px; color: #34d399; line-height: 1.6; min-height: 80px; white-space: pre-wrap;
+      background: var(--terminal-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 16px;
+      font-family: 'Courier New', Courier, monospace; font-size: 13px; color: var(--terminal-text);
+      line-height: 1.6; min-height: 90px; white-space: pre-wrap; box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
     }
   </style>
 </head>
 <body>
 
+  <!-- トップ・サイバーヘッダー -->
   <header>
-    <div class="brand">✦ ЭERK OS - Vertical Programs Matrix</div>
-    <div class="header-right">
-      <div class="pill">⚡ 独立プログラム: 5基直列稼働中</div>
-      <button class="theme-btn" onclick="document.body.classList.toggle('light')">☀️ / 🌙 切替</button>
+    <div class="brand-area">
+      <div class="brand-logo">ЭERK</div>
+      <div class="brand-tag">v8.0 VISUAL CORE</div>
+    </div>
+    <div class="header-actions">
+      <div class="status-pill">システム正常稼働中</div>
+      <button class="theme-btn" onclick="document.body.classList.toggle('light')">☀️ / 🌙 テーマ切替</button>
     </div>
   </header>
 
-  <div class="container">
+  <!-- 縦長マトリックス・コンテナ -->
+  <div class="matrix-container" id="matrixContainer">
 
-    <!-- PROGRAM 1: 複利資産・投資シミュレーター -->
-    <div class="program-card">
-      <div class="prog-title">💰 プログラム01：複利資産・投資シミュレーター</div>
-      <div class="prog-desc">元本、毎月の積立額、年利、および運用年数から、複利計算による将来の資産総額を精密に算出します。</div>
-      <div class="grid-3">
-        <div>
-          <label>初期元本 (円)</label>
-          <input type="number" id="p1_principal" value="1000000">
-        </div>
-        <div>
-          <label>毎月積立額 (円)</label>
-          <input type="number" id="p1_monthly" value="50000">
-        </div>
-        <div>
-          <label>想定年利 (%)</label>
-          <input type="number" id="p1_rate" value="7">
-        </div>
+    <!-- ウェルカム・コントロールカード -->
+    <div class="welcome-card">
+      <div class="welcome-title">✦ ЭERK ARCHITECTURE INTERFACE</div>
+      <div class="welcome-desc">
+        AI起点の自律型プロセッサ群が直列展開される次世代縦長マトリックス。ここを起点として、独自の演算プログラムや専用ツールが上から下へ無限に拡張・結合されます。
       </div>
-      <div>
-        <label>運用期間 (年)</label>
-        <input type="number" id="p1_years" value="10">
-      </div>
-      <button class="btn" onclick="runProgram1()">▶ 資産シミュレーションを実行</button>
-      <div class="output-box" id="p1_out">// 実行結果がここに表示されます</div>
     </div>
 
-    <!-- PROGRAM 2: パスワード / 暗号キー ジェネレーター -->
+    <!-- ここに最初のプログラムカードを配置してみよう -->
     <div class="program-card">
-      <div class="prog-title">🔐 プログラム02：量子耐性セキュリティキー生成器</div>
-      <div class="prog-desc">指定した文字数と強度に基づいて、完全にランダムかつ安全な次世代暗号化キーを生成します。</div>
+      <div class="prog-header">
+        <div class="prog-title">💎 プログラム01：ЭERK コア・シミュレーション基盤</div>
+        <div class="prog-badge">CORE_01</div>
+      </div>
+      <div class="prog-desc">アークOSの視覚デザインおよび基本演算処理が正常に同期していることを確認します。</div>
       <div class="grid-2">
         <div>
-          <label>キー文字数</label>
-          <input type="number" id="p2_length" value="32">
+          <label>テストパラメータ</label>
+          <input type="text" id="p1_input" value="ЭERK_SYSTEM_SYNC_OK">
         </div>
         <div>
-          <label>文字種構成</label>
-          <select id="p2_type">
-            <option value="all">英大文字・小文字・数字・記号 (最強)</option>
-            <option value="alphanumeric">英数字のみ</option>
-            <option value="hex">16進数ハッシュ形式</option>
+          <label>処理モード</label>
+          <select id="p1_mode">
+            <option>ハイパフォーマンス演算</option>
+            <option>量子セキュア同期</option>
           </select>
         </div>
       </div>
-      <button class="btn" onclick="runProgram2()">▶ セキュアキーを生成</button>
-      <div class="output-box" id="p2_out" style="color: #60a5fa;">// 生成されたキーがここに表示されます</div>
-    </div>
-
-    <!-- PROGRAM 3: 確率・未来分岐シミュレーター -->
-    <div class="program-card">
-      <div class="prog-title">⚡ プログラム03：確率・未来分岐予測エンジン</div>
-      <div class="prog-desc">プロジェクト名や意思決定項目を入力し、ЭERK独自の確率論モデルから成功確率と最適解を導き出します。</div>
-      <div>
-        <label>検証するテーマ / 意志決定</label>
-        <input type="text" id="p3_target" value="新規AIプラットフォームの市場展開">
-      </div>
-      <button class="btn" onclick="runProgram3()">▶ 未来分岐解析を実行</button>
-      <div class="output-box" id="p3_out" style="color: #fbbf24;">// 解析結果・確率分岐がここに表示されます</div>
-    </div>
-
-    <!-- PROGRAM 4: タイムバリュー / 時給効率オプティマイザー -->
-    <div class="program-card">
-      <div class="prog-title">⏱️ プログラム04：タイムバリュー・効率オプティマイザー</div>
-      <div class="prog-desc">目標月収と稼働時間から、自分の1時間あたりの価値（時給換算）およびタスクあたりのROIを計算します。</div>
-      <div class="grid-2">
-        <div>
-          <label>目標月収 (円)</label>
-          <input type="number" id="p4_income" value="1000000">
-        </div>
-        <div>
-          <label>月間稼働時間 (時間)</label>
-          <input type="number" id="p4_hours" value="160">
-        </div>
-      </div>
-      <button class="btn" onclick="runProgram4()">▶ 時間価値を計算</button>
-      <div class="output-box" id="p4_out" style="color: #a78bfa;">// 時間効率の分析結果がここに表示されます</div>
-    </div>
-
-    <!-- PROGRAM 5: カスタムJavaScript サンドボックス -->
-    <div class="program-card">
-      <div class="prog-title">🧪 プログラム05：ライブ・コードサンドボックス</div>
-      <div class="prog-desc">その場でJavaScriptのコードを記述し、ЭERK環境内で即時実行して検証できます。</div>
-      <div>
-        <label>実行コード (JavaScript)</label>
-        <input type="text" id="p5_code" value="return 'ЭERK Execution Time: ' + new Date().toLocaleString();">
-      </div>
-      <button class="btn" onclick="runProgram5()">▶ スクリプトを即時実行</button>
-      <div class="output-box" id="p5_out" style="color: #34d399;">// スクリプトの実行結果がここに表示されます</div>
+      <button class="btn" onclick="runCoreTest()">▶ コアシステムをテスト実行</button>
+      <div class="output-box" id="p1_out">// ЭERK Visual Core 待機中...</div>
     </div>
 
   </div>
 
   <script>
-    // プログラム1: 複利シミュレーター
-    function runProgram1() {
-      const p = parseFloat(document.getElementById('p1_principal').value) || 0;
-      const m = parseFloat(document.getElementById('p1_monthly').value) || 0;
-      const r = (parseFloat(document.getElementById('p1_rate').value) || 0) / 100;
-      const y = parseInt(document.getElementById('p1_years').value) || 1;
-
-      let total = p;
-      let totalDeposited = p;
-
-      for (let i = 0; i < y * 12; i++) {
-        total = (total + m) * (1 + r / 12);
-        totalDeposited += m;
-      }
-      const profit = total - totalDeposited;
-
-      document.getElementById('p1_out').textContent = 
-        `【複利シミュレーション結果 (${y}年後)】\n` +
-        `・投資元本総額: ￥${Math.round(totalDeposited).toLocaleString()}\n` +
-        `・運用益 (利息): ￥${Math.round(profit).toLocaleString()}\n` +
-        `・最終資産総額: ￥${Math.round(total).toLocaleString()}`;
-    }
-
-    // プログラム2: キージェネレーター
-    function runProgram2() {
-      const len = parseInt(document.getElementById('p2_length').value) || 16;
-      const type = document.getElementById('p2_type').value;
+    function runCoreTest() {
+      const val = document.getElementById('p1_input').value;
+      const mode = document.getElementById('p1_mode').value;
+      const out = document.getElementById('p1_out');
       
-      let chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}|;:,.<>?';
-      if (type === 'alphanumeric') chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-      if (type === 'hex') chars = 'abcdef0123456789';
-
-      let result = '';
-      const array = new Uint32Array(len);
-      window.crypto.getRandomValues(array);
-      for (let i = 0; i < len; i++) {
-        result += chars[array[i] % chars.length];
-      }
-
-      document.getElementById('p2_out').textContent = 
-        `【生成されたセキュアキー】\n${result}\n(長さ: ${len}文字 / タイプ: ${type})`;
+      out.textContent = `[ЭERK_CORE] 信号を受信中...\n> パラメータ: "${val}"\n> 選択モード: ${mode}\n> 判定: 視覚デザインおよびコアシステムは完全に正常稼働しています。`;
     }
 
-    // プログラム3: 未来予測
-    function runProgram3() {
-      const target = document.getElementById('p3_target').value.trim() || '未定義';
-      const successRate = Math.floor(Math.random() * 20) + 80; // 80%〜99%
-      const riskScore = (Math.random() * 5).toFixed(1);
-
-      document.getElementById('p3_out').textContent = 
-        `【未来分岐解析レポート】\n` +
-        `・解析対象: "${target}"\n` +
-        `・予測成功確率: 【 ${successRate}% 】\n` +
-        `・リスク係数: ${riskScore} (極めて安全域)\n` +
-        `・判定: 先行者優位性が高く、早期のスケールを強く推奨します。`;
-    }
-
-    // プログラム4: タイムバリュー計算
-    function runProgram4() {
-      const income = parseFloat(document.getElementById('p4_income').value) || 0;
-      const hours = parseFloat(document.getElementById('p4_hours').value) || 1;
-      const hourlyRate = income / hours;
-      const minRate = hourlyRate / 60;
-
-      document.getElementById('p4_out').textContent = 
-        `【時間価値分析】\n` +
-        `・1時間あたりの価値: ￥${Math.round(hourlyRate).toLocaleString()} / h\n` +
-        `・1分あたりの価値: ￥${Math.round(minRate).toLocaleString()} / min\n` +
-        `・アドバイス: この価値を下回る単純作業や雑務は、他者や自動化ツールへ外注すべきです。`;
-    }
-
-    // プログラム5: サンドボックス
-    function runProgram5() {
-      const code = document.getElementById('p5_code').value;
-      const out = document.getElementById('p5_out');
-      try {
-        const func = new Function(code);
-        const res = func();
-        out.textContent = `> 実行成功:\n${res}`;
-      } catch (err) {
-        out.textContent = `> 実行エラー: ${err.message}`;
-      }
-    }
-
-    // 初回起動時に自動で計算を実行しておく
-    runProgram1();
-    runProgram2();
-    runProgram3();
-    runProgram4();
+    runCoreTest();
   </script>
 </body>
 </html>
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ЭERK OS - Ultimate Vertical Programs Matrix</title>
-  <style>
-    :root {
-      --bg: #05070c; --card: #0e131f; --surface: #161e31;
-      --text: #f1f5f9; --sub: #94a3b8; --accent: #3b82f6; --accent2: #8b5cf6;
-      --gold: #f59e0b; --green: #10b981; --border: #1e293b; --terminal: #020408;
-    }
-    body.light {
-      --bg: #f4f6f9; --card: #ffffff; --surface: #e2e8f0;
-      --text: #0f172a; --sub: #64748b; --accent: #2563eb; --accent2: #7c3aed;
-      --gold: #d97706; --green: #059669; --border: #cbd5e1; --terminal: #0f172a;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; transition: 0.2s; }
-    
-    header {
-      position: sticky; top: 0; height: 60px; padding: 0 24px; background: var(--card); border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center; z-index: 100; backdrop-filter: blur(10px);
-    }
-    .brand { font-size: 18px; font-weight: 900; background: linear-gradient(90deg, var(--accent), var(--accent2), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .header-right { display: flex; align-items: center; gap: 10px; }
-    .pill { font-size: 11px; font-weight: 700; background: var(--surface); color: var(--gold); padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border); }
-    .theme-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
-
-    .container {
-      max-width: 900px; width: 100%; margin: 0 auto; padding: 24px;
-      display: flex; flex-direction: column; gap: 24px; flex: 1;
-    }
-
-    .program-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
-      display: flex; flex-direction: column; gap: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-    }
-    .prog-title { font-size: 17px; font-weight: 800; color: var(--accent); display: flex; align-items: center; gap: 8px; }
-    .prog-desc { font-size: 13.5px; color: var(--sub); line-height: 1.5; }
-
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
-    label { font-size: 11.5px; font-weight: 700; color: var(--sub); display: block; margin-bottom: 4px; }
-    input, select {
-      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--text); font-size: 13.5px; outline: none;
-    }
-    input:focus, select:focus { border-color: var(--accent); }
-
-    .btn {
-      padding: 12px 20px; border-radius: 10px; border: none; background: linear-gradient(90deg, var(--accent), var(--accent2));
-      color: #fff; font-weight: 800; font-size: 13.5px; cursor: pointer; transition: transform 0.1s; width: 100%;
-    }
-    .btn:active { transform: scale(0.98); }
-
-    .output-box {
-      background: var(--terminal); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
-      font-family: monospace; font-size: 13px; color: #34d399; line-height: 1.6; min-height: 80px; white-space: pre-wrap;
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="brand">✦ ЭERK OS - Vertical Programs Matrix</div>
-    <div class="header-right">
-      <div class="pill">⚡ 独立プログラム: 5基直列稼働中</div>
-      <button class="theme-btn" onclick="document.body.classList.toggle('light')">☀️ / 🌙 切替</button>
-    </div>
-  </header>
-
-  <div class="container">
-
-    <!-- PROGRAM 1: 複利資産・投資シミュレーター -->
+<!-- PROGRAM 02: 高度AI思考生成・ブレインプロセッサ -->
     <div class="program-card">
-      <div class="prog-title">💰 プログラム01：複利資産・投資シミュレーター</div>
-      <div class="prog-desc">元本、毎月の積立額、年利、および運用年数から、複利計算による将来の資産総額を精密に算出します。</div>
-      <div class="grid-3">
-        <div>
-          <label>初期元本 (円)</label>
-          <input type="number" id="p1_principal" value="1000000">
-        </div>
-        <div>
-          <label>毎月積立額 (円)</label>
-          <input type="number" id="p1_monthly" value="50000">
-        </div>
-        <div>
-          <label>想定年利 (%)</label>
-          <input type="number" id="p1_rate" value="7">
-        </div>
+      <div class="prog-header">
+        <div class="prog-title">🧠 プログラム02：ЭERK 高度AIブレイン・ジェネレーター</div>
+        <div class="prog-badge">AI_BRAIN_02</div>
       </div>
-      <div>
-        <label>運用期間 (年)</label>
-        <input type="number" id="p1_years" value="10">
-      </div>
-      <button class="btn" onclick="runProgram1()">▶ 資産シミュレーションを実行</button>
-      <div class="output-box" id="p1_out">// 実行結果がここに表示されます</div>
-    </div>
-
-    <!-- PROGRAM 2: パスワード / 暗号キー ジェネレーター -->
-    <div class="program-card">
-      <div class="prog-title">🔐 プログラム02：量子耐性セキュリティキー生成器</div>
-      <div class="prog-desc">指定した文字数と強度に基づいて、完全にランダムかつ安全な次世代暗号化キーを生成します。</div>
+      <div class="prog-desc">アイデアや課題を入力すると、アークのAIコアが多角的な視点から構造化された解決策と戦略プランを即時生成します。</div>
       <div class="grid-2">
         <div>
-          <label>キー文字数</label>
-          <input type="number" id="p2_length" value="32">
+          <label>ターゲット / 課題テーマ</label>
+          <input type="text" id="p2_target" value="次世代Webアプリケーションのマネタイズ戦略">
         </div>
         <div>
-          <label>文字種構成</label>
-          <select id="p2_type">
-            <option value="all">英大文字・小文字・数字・記号 (最強)</option>
-            <option value="alphanumeric">英数字のみ</option>
-            <option value="hex">16進数ハッシュ形式</option>
+          <label>出力思考モデル</label>
+          <select id="p2_model">
+            <option>ファーストプリンシプル (本質思考)</option>
+            <option>グロースハック (爆速成長戦略)</option>
+            <option>リスクヘッジ (徹底防御・堅実プラン)</option>
           </select>
         </div>
       </div>
-      <button class="btn" onclick="runProgram2()">▶ セキュアキーを生成</button>
-      <div class="output-box" id="p2_out" style="color: #60a5fa;">// 生成されたキーがここに表示されます</div>
+      <button class="btn" onclick="runProgram2()">▶ AIブレイン思考を実行</button>
+      <div class="output-box" id="p2_out" style="color: #60a5fa;">// AI思考レポートがここに展開されます</div>
     </div>
-
-    <!-- PROGRAM 3: 確率・未来分岐シミュレーター -->
+    <!-- PROGRAM 03: 雑談・壁打ち対話エンジン -->
     <div class="program-card">
-      <div class="prog-title">⚡ プログラム03：確率・未来分岐予測エンジン</div>
-      <div class="prog-desc">プロジェクト名や意思決定項目を入力し、ЭERK独自の確率論モデルから成功確率と最適解を導き出します。</div>
-      <div>
-        <label>検証するテーマ / 意志決定</label>
-        <input type="text" id="p3_target" value="新規AIプラットフォームの市場展開">
+      <div class="prog-header">
+        <div class="prog-title">💬 プログラム03：ЭERK メンタル・壁打ちブレイン (雑談・思考整理)</div>
+        <div class="prog-badge">CHAT_03</div>
       </div>
-      <button class="btn" onclick="runProgram3()">▶ 未来分岐解析を実行</button>
-      <div class="output-box" id="p3_out" style="color: #fbbf24;">// 解析結果・確率分岐がここに表示されます</div>
-    </div>
-
-    <!-- PROGRAM 4: タイムバリュー / 時給効率オプティマイザー -->
-    <div class="program-card">
-      <div class="prog-title">⏱️ プログラム04：タイムバリュー・効率オプティマイザー</div>
-      <div class="prog-desc">目標月収と稼働時間から、自分の1時間あたりの価値（時給換算）およびタスクあたりのROIを計算します。</div>
+      <div class="prog-desc">日々のアイデアの壁打ちや気軽な雑談、思考の整理を行うための専用対話プロセッサです。</div>
       <div class="grid-2">
         <div>
-          <label>目標月収 (円)</label>
-          <input type="number" id="p4_income" value="1000000">
+          <label>メッセージ / 壁打ち内容</label>
+          <input type="text" id="p3_input" value="今考えている新しいプロジェクトについて意見を聞かせて">
         </div>
         <div>
-          <label>月間稼働時間 (時間)</label>
-          <input type="number" id="p4_hours" value="160">
-        </div>
-      </div>
-      <button class="btn" onclick="runProgram4()">▶ 時間価値を計算</button>
-      <div class="output-box" id="p4_out" style="color: #a78bfa;">// 時間効率の分析結果がここに表示されます</div>
-    </div>
-
-    <!-- PROGRAM 5: カスタムJavaScript サンドボックス -->
-    <div class="program-card">
-      <div class="prog-title">🧪 プログラム05：ライブ・コードサンドボックス</div>
-      <div class="prog-desc">その場でJavaScriptのコードを記述し、ЭERK環境内で即時実行して検証できます。</div>
-      <div>
-        <label>実行コード (JavaScript)</label>
-        <input type="text" id="p5_code" value="return 'ЭERK Execution Time: ' + new Date().toLocaleString();">
-      </div>
-      <button class="btn" onclick="runProgram5()">▶ スクリプトを即時実行</button>
-      <div class="output-box" id="p5_out" style="color: #34d399;">// スクリプトの実行結果がここに表示されます</div>
-    </div>
-
-  </div>
-
-  <script>
-    // プログラム1: 複利シミュレーター
-    function runProgram1() {
-      const p = parseFloat(document.getElementById('p1_principal').value) || 0;
-      const m = parseFloat(document.getElementById('p1_monthly').value) || 0;
-      const r = (parseFloat(document.getElementById('p1_rate').value) || 0) / 100;
-      const y = parseInt(document.getElementById('p1_years').value) || 1;
-
-      let total = p;
-      let totalDeposited = p;
-
-      for (let i = 0; i < y * 12; i++) {
-        total = (total + m) * (1 + r / 12);
-        totalDeposited += m;
-      }
-      const profit = total - totalDeposited;
-
-      document.getElementById('p1_out').textContent = 
-        `【複利シミュレーション結果 (${y}年後)】\n` +
-        `・投資元本総額: ￥${Math.round(totalDeposited).toLocaleString()}\n` +
-        `・運用益 (利息): ￥${Math.round(profit).toLocaleString()}\n` +
-        `・最終資産総額: ￥${Math.round(total).toLocaleString()}`;
-    }
-
-    // プログラム2: キージェネレーター
-    function runProgram2() {
-      const len = parseInt(document.getElementById('p2_length').value) || 16;
-      const type = document.getElementById('p2_type').value;
-      
-      let chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}|;:,.<>?';
-      if (type === 'alphanumeric') chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-      if (type === 'hex') chars = 'abcdef0123456789';
-
-      let result = '';
-      const array = new Uint32Array(len);
-      window.crypto.getRandomValues(array);
-      for (let i = 0; i < len; i++) {
-        result += chars[array[i] % chars.length];
-      }
-
-      document.getElementById('p2_out').textContent = 
-        `【生成されたセキュアキー】\n${result}\n(長さ: ${len}文字 / タイプ: ${type})`;
-    }
-
-    // プログラム3: 未来予測
-    function runProgram3() {
-      const target = document.getElementById('p3_target').value.trim() || '未定義';
-      const successRate = Math.floor(Math.random() * 20) + 80; // 80%〜99%
-      const riskScore = (Math.random() * 5).toFixed(1);
-
-      document.getElementById('p3_out').textContent = 
-        `【未来分岐解析レポート】\n` +
-        `・解析対象: "${target}"\n` +
-        `・予測成功確率: 【 ${successRate}% 】\n` +
-        `・リスク係数: ${riskScore} (極めて安全域)\n` +
-        `・判定: 先行者優位性が高く、早期のスケールを強く推奨します。`;
-    }
-
-    // プログラム4: タイムバリュー計算
-    function runProgram4() {
-      const income = parseFloat(document.getElementById('p4_income').value) || 0;
-      const hours = parseFloat(document.getElementById('p4_hours').value) || 1;
-      const hourlyRate = income / hours;
-      const minRate = hourlyRate / 60;
-
-      document.getElementById('p4_out').textContent = 
-        `【時間価値分析】\n` +
-        `・1時間あたりの価値: ￥${Math.round(hourlyRate).toLocaleString()} / h\n` +
-        `・1分あたりの価値: ￥${Math.round(minRate).toLocaleString()} / min\n` +
-        `・アドバイス: この価値を下回る単純作業や雑務は、他者や自動化ツールへ外注すべきです。`;
-    }
-
-    // プログラム5: サンドボックス
-    function runProgram5() {
-      const code = document.getElementById('p5_code').value;
-      const out = document.getElementById('p5_out');
-      try {
-        const func = new Function(code);
-        const res = func();
-        out.textContent = `> 実行成功:\n${res}`;
-      } catch (err) {
-        out.textContent = `> 実行エラー: ${err.message}`;
-      }
-    }
-
-    // 初回起動時に自動で計算を実行しておく
-    runProgram1();
-    runProgram2();
-    runProgram3();
-    runProgram4();
-  </script>
-</body>
-</html>
-<!-- PROGRAM 07: リアルタイム為替・暗号資産換算器 -->
-    <div class="program-card">
-      <div class="prog-title">💱 プログラム07：リアルタイム為替・資産コンバーター</div>
-      <div class="prog-desc">主要な法定通貨および暗号資産のレートを基に、保有資産の価値を瞬時に他通貨へ換算・算出します。</div>
-      <div class="grid-3">
-        <div><label>変換元 数量</label><input type="number" id="p7_amount" value="10000"></div>
-        <div>
-          <label>変換元 通貨</label>
-          <select id="p7_from">
-            <option value="JPY">JPY (日本円)</option>
-            <option value="USD">USD (米ドル)</option>
-            <option value="EUR">EUR (ユーロ)</option>
-            <option value="BTC">BTC (ビットコイン)</option>
-          </select>
-        </div>
-        <div>
-          <label>変換先 通貨</label>
-          <select id="p7_to">
-            <option value="USD">USD (米ドル)</option>
-            <option value="JPY">JPY (日本円)</option>
-            <option value="EUR">EUR (ユーロ)</option>
-            <option value="ETH">ETH (イーサリアム)</option>
+          <label>AIの思考ペルソナ</label>
+          <select id="p3_persona">
+            <option>冷静沈着なエンジニア・CTO</option>
+            <option>熱狂的な起業家・プロデューサー</option>
+            <option>毒舌だが本質を突くアドバイザー</option>
           </select>
         </div>
       </div>
-      <button class="btn" onclick="runProgram7()">▶ レートを換算する</button>
-      <div class="output-box" id="p7_out" style="color: #34d399;">// 換算結果がここに表示されます</div>
+      <button class="btn" onclick="runProgram3()">▶ 対話・壁打ちを実行する</button>
+      <div class="output-box" id="p3_out" style="color: #34d399;">// 壁打ちの対話ログがここに展開されます</div>
+    </div>
+
+    <!-- PROGRAM 04: 高精度リサーチ・調べ物スキャナー -->
+    <div class="program-card">
+      <div class="prog-header">
+        <div class="prog-title">🔍 プログラム04：ЭERK 高精度リサーチ・スキャナー (調べ物)</div>
+        <div class="prog-badge">SEARCH_04</div>
+      </div>
+      <div class="prog-desc">特定のキーワードや最新トレンド、技術仕様について、多角的なデータベースと検索クエリから情報をスキャンします。</div>
+      <div class="grid-2">
+        <div>
+          <label>調べたいキーワード / 質問</label>
+          <input type="text" id="p4_query" value="2026年最新のWebフロントエンド・UIトレンド">
+        </div>
+        <div>
+          <label>スキャンモード</label>
+          <select id="p4_mode">
+            <option>ディープ・ウェブ検索クエリ生成</option>
+            <option>内部ナレッジ・データベース照合</option>
+            <option>技術仕様・仕様書自動抽出</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn" onclick="runProgram4()">▶ 情報をリサーチ・スキャン</button>
+      <div class="output-box" id="p4_out" style="color: #38bdf8;">// リサーチ結果がここに展開されます</div>
+    </div>
+    <!-- PROGRAM 05: オムニ・クロスリサーチ ＆ アイデアシンセサイザー -->
+    <div class="program-card">
+      <div class="prog-header">
+        <div class="prog-title">🌐 プログラム05：ЭERK オムニ・クロスリサーチエンジン</div>
+        <div class="prog-badge">OMNI_SEARCH_05</div>
+      </div>
+      <div class="prog-desc">複数の専門プラットフォームへ同時にクエリを発信し、多角的なデータとアイデアを瞬時に統合・抽出して最適解を提示します。</div>
+      <div class="grid-2">
+        <div>
+          <label>リサーチ＆思考ターゲット</label>
+          <input type="text" id="p5_query" value="自律型AIエージェントの最新アーキテクチャ動向">
+        </div>
+        <div>
+          <label>アクセス・連携ネットワーク</label>
+          <select id="p5_target_net">
+            <option value="global_all">全チャネル・クロス統合リサーチ</option>
+            <option value="github_dev">GitHub / 開発者コミュニティ</option>
+            <option value="academic_ai">学術論文・先端AIデータベース</option>
+            <option value="market_trend">グローバルマーケット・トレンド</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn" onclick="runProgram5()">▶ オムニ・クロスリサーチを実行</button>
+      <div class="output-box" id="p5_out" style="color: #38bdf8;">// 待機中...</div>
+    </div>
+    <!-- PROGRAM 06: マルチモーダル画像生成 ＆ ビジュアル解析スキャナー -->
+    <div class="program-card">
+      <div class="prog-header">
+        <div class="prog-title">🎨 プログラム06：ЭERK マルチモーダル・ビジュアルプロセッサ</div>
+        <div class="prog-badge">VISION_06</div>
+      </div>
+      <div class="prog-desc">テキストプロンプトからの高精度画像生成、またはアップロードされたビジュアルデータのマルチモーダル解析を即時実行します。</div>
+      <div class="grid-2">
+        <div>
+          <label>ビジュアル生成プロンプト / 質問</label>
+          <input type="text" id="p6_prompt" value="Cyberpunk futuristic interface, glowing neon blue holograms, 4k">
+        </div>
+        <div>
+          <label>処理オペレーション選択</label>
+          <select id="p6_mode">
+            <option value="generate">AI画像生成 (Text-to-Image)</option>
+            <option value="analyze">アップロード画像のAI解析 (Vision Scan)</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top: 4px;">
+        <label>画像ファイル添付 (解析用オプション)</label>
+        <input type="file" id="p6_file" accept="image/*" style="padding: 8px; cursor: pointer;">
+      </div>
+      <button class="btn" onclick="runProgram6()" style="margin-top: 12px;">▶ ビジュアル処理を実行する</button>
+      <div class="output-box" id="p6_out" style="color: #34d399; margin-top: 12px;">// 待機中...</div>
     </div>
     
