@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>ЭERK - AI Assistant</title>
+  <title>ЭERK Pro - Ultra AI System</title>
   <style>
     :root {
       --bg: #ffffff;
@@ -16,6 +16,7 @@
       --border: #e0e0e0;
       --accent: #0b57d0;
       --accent-text: #ffffff;
+      --card-bg: #f8fafd;
     }
     body.dark {
       --bg: #131314;
@@ -28,13 +29,14 @@
       --border: #333537;
       --accent: #a8c7fa;
       --accent-text: #062e6f;
+      --card-bg: #1b1c1d;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); height: 100dvh; display: flex; overflow: hidden; transition: background 0.2s, color 0.2s; }
 
     /* サイドバー */
     .sidebar {
-      position: fixed; top: 0; left: -280px; width: 280px; height: 100%;
+      position: fixed; top: 0; left: -290px; width: 290px; height: 100%;
       background: var(--sidebar-bg); z-index: 200; padding: 16px;
       display: flex; flex-direction: column; justify-content: space-between;
       transition: left 0.25s ease; border-right: 1px solid var(--border);
@@ -48,8 +50,12 @@
       border-radius: 28px; border: none; background: var(--bg); color: var(--text);
       font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.12);
     }
-    .history-label { font-size: 12px; font-weight: 600; color: var(--sub-text); margin: 20px 8px 8px; }
-    .history-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+    .section-label { font-size: 11px; font-weight: 700; color: var(--sub-text); margin: 16px 8px 6px; letter-spacing: 0.5px; }
+    .persona-select {
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 13px; font-weight: 600; outline: none;
+    }
+    .history-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
     .history-item {
       padding: 10px 12px; border-radius: 12px; font-size: 13px; color: var(--text);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
@@ -57,41 +63,43 @@
     }
     .history-item.active, .history-item:hover { background: var(--surface-hover); }
 
-    .sidebar-footer { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--border); padding-top: 12px; }
+    .sidebar-footer { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--border); padding-top: 10px; }
     .menu-item {
-      display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px;
+      display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px;
       border-radius: 12px; border: none; background: transparent; color: var(--text);
-      font-size: 14px; text-align: left; cursor: pointer;
+      font-size: 13.5px; text-align: left; cursor: pointer;
     }
     .menu-item:active { background: var(--surface-hover); }
 
-    /* メイン */
+    /* メイン画面 */
     .main { flex: 1; display: flex; flex-direction: column; height: 100%; width: 100%; }
     header { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; height: 58px; }
     .header-left { display: flex; align-items: center; gap: 10px; }
     .hamburger { background: none; border: none; color: var(--text); font-size: 22px; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; }
-    .logo-title { font-size: 20px; font-weight: 700; }
-    .model-pill { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 12px; background: var(--surface); color: var(--sub-text); border: 1px solid var(--border); }
+    .logo-title { font-size: 20px; font-weight: 800; }
+    .model-pill { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 12px; background: var(--surface); color: var(--accent); border: 1px solid var(--border); }
+    .score-pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 14px; background: var(--surface); color: var(--text); }
 
+    /* チャット表示 */
     #chatContainer {
       flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 20px;
       max-width: 820px; width: 100%; margin: 0 auto;
     }
     .welcome { margin: auto 0; padding: 10px 4px; }
     .welcome h1 {
-      font-size: 34px; font-weight: 700; line-height: 1.25;
+      font-size: 34px; font-weight: 800; line-height: 1.25;
       background: linear-gradient(90deg, #4285f4, #9b72cb, #d96570);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       margin-bottom: 8px;
     }
-    .welcome p { font-size: 19px; color: var(--sub-text); font-weight: 500; margin-bottom: 24px; }
+    .welcome p { font-size: 18px; color: var(--sub-text); font-weight: 500; margin-bottom: 20px; }
     .chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .chip {
-      background: var(--surface); border: none; border-radius: 16px;
-      padding: 14px; text-align: left; color: var(--text); font-size: 13px; line-height: 1.4; cursor: pointer;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 13px; text-align: left; color: var(--text); font-size: 13px; line-height: 1.4; cursor: pointer;
     }
     .chip:active { background: var(--surface-hover); }
-    .chip span { display: block; font-size: 18px; margin-bottom: 6px; }
+    .chip span { display: block; font-size: 18px; margin-bottom: 4px; }
 
     .msg-row { display: flex; flex-direction: column; width: 100%; }
     .msg-user {
@@ -108,10 +116,11 @@
     }
     .msg-ai { font-size: 15.5px; line-height: 1.65; color: var(--text); word-break: break-word; white-space: pre-wrap; flex: 1; }
 
+    /* 入力バー */
     .input-wrapper { padding: 8px 14px 16px; max-width: 820px; width: 100%; margin: 0 auto; }
     .input-box {
       display: flex; align-items: center; background: var(--surface);
-      border-radius: 28px; padding: 6px 8px 6px 18px; gap: 8px;
+      border-radius: 28px; padding: 6px 8px 6px 18px; gap: 8px; border: 1px solid var(--border);
     }
     input[type="text"] { flex: 1; border: none; background: transparent; color: var(--text); font-size: 16px; outline: none; padding: 10px 0; }
     .send-btn {
@@ -121,217 +130,225 @@
     }
   </style>
 </head>
-<body>
-  <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
-
-  <aside class="sidebar" id="sidebar">
-    <div style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
-      <button class="new-chat-btn" onclick="startNewChat()">＋ 新しいチャット</button>
-      <div class="history-label">最近のチャット</div>
-      <div class="history-list" id="historyList"></div>
-    </div>
-    <div class="sidebar-footer">
-      <button class="menu-item" onclick="toggleDark()">🌓 ダークモード切替</button>
-      <button class="menu-item" onclick="clearAllHistory()">🗑️ 履歴をすべて削除</button>
-      <button class="menu-item" onclick="setApiKey()">🔑 上級者用APIキー設定</button>
-    </div>
-  </aside>
-
-  <div class="main">
-    <header>
-      <div class="header-left">
-        <button class="hamburger" onclick="toggleMenu()">☰</button>
-        <span class="logo-title">ЭERK</span>
-        <span class="model-pill">Standard</span>
-      </div>
-    </header>
-
-    <div id="chatContainer"></div>
-
-    <div class="input-wrapper">
-      <div class="input-box">
-        <input type="text" id="userInput" placeholder="ЭERK に話しかける..." autocomplete="off">
-        <button class="send-btn" onclick="sendMessage()">➤</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const sidebar = document.getElementById('sidebar');
-    const overlay = document.getElementById('overlay');
-    const chatContainer = document.getElementById('chatContainer');
-    const historyList = document.getElementById('historyList');
-    const input = document.getElementById('userInput');
-
-    let chats = JSON.parse(localStorage.getItem('eerk_chats_v2') || '[]');
-    let currentChatId = null;
-
-    if (localStorage.getItem('eerk_dark') === 'true') document.body.classList.add('dark');
-
-    function toggleMenu() {
-      sidebar.classList.toggle('open');
-      overlay.classList.toggle('show');
-    }
-
-    function toggleDark() {
-      document.body.classList.toggle('dark');
-      localStorage.setItem('eerk_dark', document.body.classList.contains('dark'));
-    }
-
-    function setApiKey() {
-      const key = prompt('（任意）GeminiのAPIキーを持っている場合のみ貼り付けてください:', localStorage.getItem('gemini_key') || '');
-      if (key !== null) {
-        localStorage.setItem('gemini_key', key.trim());
-        alert('保存しました！');
+// 性格（ペルソナ）変換フィルター
+    function applyPersona(text) {
+      if (currentPersona === 'kansai') {
+        return text
+          .replace(/だよ！/g, 'やで！')
+          .replace(/だね！/g, 'やな！')
+          .replace(/ありがとう！/g, 'おおきに！')
+          .replace(/よろしくね。/g, 'よろしく頼むわ！')
+          + '\n（なんでも気軽に言うてな〜！）';
       }
-      toggleMenu();
+      if (currentPersona === 'coach') {
+        return 'よっしゃあ！！' + text + '\n限界突破だ！お前なら絶対にできるぞ！！🔥';
+      }
+      if (currentPersona === 'chuuni') {
+        return 'フッ…我が深淵の魔導書《ЭERK》が導き出した答えだ……。\n' + text + '\n……闇の契約は果たされた。';
+      }
+      return text;
     }
 
-    function saveChats() {
-      localStorage.setItem('eerk_chats_v2', JSON.stringify(chats));
-      renderHistory();
+    // クイズデータ集
+    const quizBank = [
+      { q: 'パンはパンでも、フライパンでも食べられないパンはなーんだ？', a: ['フライパン', 'ぱん', 'パン'], hint: '写真をとるときに使うかも！', exp: '正解は「フライパン」（問題文に書いてあるけど、カメラの「パン」や「フライパン」など）！' },
+      { q: '日本の都道府県で、一番面積が小さいのはどこでしょう？', a: ['香川', '香川県', 'かがわ'], hint: '讃岐うどんが超有名！', exp: '正解は「香川県」！日本で一番コンパクトな県だよ。' },
+      { q: '太陽系の惑星の中で、一番大きい星はどれでしょう？', a: ['木星', 'もくせい', 'ジュピター'], hint: '英語で「ジュピター」と言うよ！', exp: '正解は「木星」！地球が1,300個以上入るほど巨大なんだ。' },
+      { q: '1年の中で「31日」まである月は、全部でいくつあるでしょう？（数字で答えてね）', a: ['7', '７', '7個', '7つ'], hint: '1, 3, 5, 7, 8, 10, 12月だよ！', exp: '正解は「7個」！「西向く侍（2・4・6・9・11）」以外の7つの月だね。' },
+      { q: '世界一高い山はエベレストですが、日本で2番目に高い山はどこでしょう？', a: ['北岳', 'きただけ'], hint: '山梨県にある「〇岳」だよ！', exp: '正解は「北岳（3,193m）」！富士山（3,776m）の次に高いんだ。' }
+    ];
+
+    // メイン頭脳（ゲーム判定・便利ツール・会話）
+    function localBrain(rawText) {
+      const t = rawText.trim();
+
+      // 1. 数当てゲーム進行中の判定
+      if (gameState.mode === 'guess') {
+        if (t.includes('やめ') || t.includes('ギブアップ') || t.includes('終了')) {
+          const ans = gameState.answer;
+          gameState = { mode: null, answer: null, tries: 0 };
+          return applyPersona(`ギブアップだね！正解は「${ans}」だったよ！また挑戦してね。`); } const num = parseInt(t.replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0)), 10); if (isNaN(num)) { return applyPersona('今は「数当てゲーム」の途中だよ！1〜100の数字を半角か全角で送ってね。（やめる時は「ギブアップ」と送ってね）'); } gameState.tries++; if (num === gameState.answer) { const tries = gameState.tries; const bonus = Math.max(10, 100 - (tries - 1) * 15); updateScore(bonus); gameState = { mode: null, answer: null, tries: 0 }; return applyPersona(`🎉 大正解！！答えは「${num}」でした！\n${tries}回目でクリア！（＋${bonus} pt 獲得！）`);
+        } else if (num < gameState.answer) {
+          return applyPersona(`⬆️ もっと【大きい】数字だよ！（現在 ${gameState.tries}回目）`); } else { return applyPersona(`⬇️ もっと【小さい】数字だよ！（現在 ${gameState.tries}回目）`);
+        }
+      }
+
+      // 2. クイズ進行中の判定
+      if (gameState.mode === 'quiz') {
+        if (t.includes('やめ') || t.includes('ギブアップ')) {
+          const exp = gameState.answer.exp;
+          gameState = { mode: null, answer: null, tries: 0 };
+          return applyPersona(`残念！${exp}`); } if (t.includes('ヒント')) { return applyPersona(`💡 ヒントだよ：${gameState.answer.hint}`);
+        }
+        const isCorrect = gameState.answer.a.some(ans => t.includes(ans));
+        if (isCorrect) {
+          updateScore(30);
+          const exp = gameState.answer.exp;
+          gameState = { mode: null, answer: null, tries: 0 };
+          return applyPersona(`⭕ ピンポーン！大// 性格（ペルソナ）変換フィルター
+    function applyPersona(text) {
+      if (currentPersona === 'kansai') {
+        return text
+          .replace(/だよ！/g, 'やで！')
+          .replace(/だね！/g, 'やな！')
+          .replace(/ありがとう！/g, 'おおきに！')
+          .replace(/よろしくね。/g, 'よろしく頼むわ！')
+          + '\n（なんでも気軽に言うてな〜！）';
+      }
+      if (currentPersona === 'coach') {
+        return 'よっしゃあ！！' + text + '\n限界突破だ！お前なら絶対にできるぞ！！🔥';
+      }
+      if (currentPersona === 'chuuni') {
+        return 'フッ…我が深淵の魔導書《ЭERK》が導き出した答えだ……。\n' + text + '\n……闇の契約は果たされた。';
+      }
+      return text;
     }
 
-    function renderHistory() {
-      historyList.innerHTML = '';
-      chats.forEach(c => {
-        const btn = document.createElement('button');
-        btn.className = 'history-item' + (c.id === currentChatId ? ' active' : '');
-        btn.textContent = c.title;
-        btn.onclick = () => { loadChat(c.id); toggleMenu(); };
-        historyList.appendChild(btn);
-      });
-    }
+    // クイズデータ集
+    const quizBank = [
+      { q: 'パンはパンでも、フライパンでも食べられないパンはなーんだ？', a: ['フライパン', 'ぱん', 'パン'], hint: '写真をとるときに使うかも！', exp: '正解は「フライパン」（カメラの「パン」や「フライパン」など）！' },
+      { q: '日本の都道府県で、一番面積が小さいのはどこでしょう？', a: ['香川', '香川県', 'かがわ'], hint: '讃岐うどんが超有名！', exp: '正解は「香川県」！日本で一番コンパクトな県だよ。' },
+      { q: '太陽系の惑星の中で、一番大きい星はどれでしょう？', a: ['木星', 'もくせい', 'ジュピター'], hint: '英語で「ジュピター」と言うよ！', exp: '正解は「木星」！地球が1,300個以上入るほど巨大なんだ。' },
+      { q: '1年の中で「31日」まである月は、全部でいくつあるでしょう？', a: ['7', '７', '7個', '7つ'], hint: '1, 3, 5, 7, 8, 10, 12月だよ！', exp: '正解は「7個」！「西向く侍」以外の7つの月だね。' },
+      { q: '日本で2番目に高い山はどこでしょう？', a: ['北岳', 'きただけ'], hint: '山梨県にある「〇岳」だよ！', exp: '正解は「北岳（3,193m）」！富士山の次に高いんだ。' }
+    ];
 
-    function showWelcome() {
-      chatContainer.innerHTML = `
-        <div class="welcome">
-          <h1>こんにちは、ЭERK です</h1>
-          <p>雑談・おみくじ・クイズ・計算など何でもどうぞ！</p>
-          <div class="chips">
-            <button class="chip" onclick="quickSend('今日の運勢おみくじを引いて！')"><span>⛩️</span>今日のおみくじ</button>
-            <button class="chip" onclick="quickSend('面白い雑学をひとつ教えて！')"><span>💡</span>面白い雑学を聞く</button>
-            <button class="chip" onclick="quickSend('暇だから雑談しよう！')"><span>💬</span>楽しく雑談する</button>
-            <button class="chip" onclick="quickSend('クイズを出して！')"><span>❓</span>早押しクイズに挑戦</button>
-          </div>
-        </div>
-      `;
-    }
+    // メイン頭脳（前半：ゲーム判定）
+    function localBrain(rawText) {
+      const t = rawText.trim();
 
-    function startNewChat() {
-      currentChatId = null;
-      showWelcome();
-      renderHistory();
-      if (sidebar.classList.contains('open')) toggleMenu();
-    }
+      // 1. 数当てゲーム進行中の判定
+      if (gameState.mode === 'guess') {
+        if (t.includes('やめ') || t.includes('ギブアップ') || t.includes('終了')) {
+          const ans = gameState.answer;
+          gameState = { mode: null, answer: null, tries: 0 };
+          return applyPersona(`ギブアップだね！正解は「${ans}」だったよ！また挑戦してね。`);
+        }
+        const num = parseInt(t.replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0)), 10);
+        if (isNaN(num)) {
+          return applyPersona('今は「数当てゲーム」の途中だよ！1〜100の数字を送ってね。（やめる時は「ギブアップ」）');
+        }
+        gameState.tries++;
+        if (num === gameState.answer) {
+          const tries = gameState.tries;
+          const bonus = Math.max(10, 100 - (tries - 1) * 15);
+          updateScore(bonus);
+          gameState = { mode: null, answer: null, tries: 0 };
+          return applyPersona(`🎉 大正解！！答えは「${num}」でした！\n${tries}回目でクリア！（＋${bonus} pt 獲得！）`);
+        } else if (num < gameState.answer) {
+          return applyPersona(`⬆️ もっと【大きい】数字だよ！（現在 ${gameState.tries}回目）`);
+        } else {
+          return applyPersona(`⬇️ もっと【小さい】数字だよ！（現在 ${gameState.tries}回目）`);
+        }
+      }
 
-    function loadChat(id) {
-      const chat = chats.find(c => c.id === id);
-      if (!chat) return;
-      currentChatId = id;
-      chatContainer.innerHTML = '';
-      chat.messages.forEach(m => {
-        if (m.role === 'user') addUserBubble(m.text);
-        else addAiBubble(m.text);
-      });
-      renderHistory();
-    }
+      // 2. クイズ進行中の判定
+      if (gameState.mode === 'quiz') {
+        if (t.includes('やめ') || t.includes('ギブアップ')) {
+          const exp = gameState.answer.exp;
+          gameState = { mode: null, answer: null, tries: 0 };
+          return applyPersona(`残念！${exp}`);
+        }
+        if (t.includes('ヒント')) {
+          return applyPersona(`💡 ヒントだよ：${gameState.answer.hint}`);
+        }
+        const isCorrect = gameState.answer.a.some(ans => t.includes(ans));
+        if (isCorrect) {
+          updateScore(30);
+          const exp = gameState.answer.exp;
+          gameState = { mode: null, answer: null, tries: 0 };
+          return applyPersona(`⭕ ピンポーン！大正解！！（＋30 pt 獲得！）\n${exp}\n\n「クイズ」と送れば次の問題を出せるよ！`);
+        } else {
+          return applyPersona(`❌ 惜しい！ちょっと違うみたい。「ヒント」でヒントが出るよ！`);
+        }
+      }
+          // 3. じゃんけん進行中の判定
+      if (gameState.mode === 'janken') {
+        const hands = ['グー', 'チョキ', 'パー'];
+        let userHand = -1;
+        if (t.includes('グー') || t.includes('ぐー')) userHand = 0;
+        else if (t.includes('チョキ') || t.includes('ちょき')) userHand = 1;
+        else if (t.includes('パー') || t.includes('ぱー')) userHand = 2;
 
-    function clearAllHistory() {
-      if (!confirm('履歴をすべて消しますか？')) return;
-      chats = [];
-      saveChats();
-      startNewChat();
-    }
+        if (userHand === -1) {
+          return applyPersona('「グー」「チョキ」「パー」のどれかを送ってね！');
+        }
+        const aiHand = Math.floor(Math.random() * 3);
+        if (userHand === aiHand) {
+          return applyPersona(`ポン！ЭERKは【${hands[aiHand]}】！\nあいこだね！もう一回、「グー」「チョキ」「パー」のどれかを送って！`);
+        }
+        gameState = { mode: null, answer: null, tries: 0 };
+        if ((userHand === 0 && aiHand === 1) || (userHand === 1 && aiHand === 2) || (userHand === 2 && aiHand === 0)) {
+          updateScore(20);
+          return applyPersona(`ポン！ЭERKは【${hands[aiHand]}】！\n🎉 あなたの勝ち！！すごい！（＋20 pt 獲得！）`);
+        } else {
+          return applyPersona(`ポン！ЭERKは【${hands[aiHand]}】！\n😎 ЭERKの勝ち！また勝負しようね！`);
+        }
+      }
 
-    function quickSend(text) {
-      input.value = text;
-      sendMessage();
-    }
-
-    function addUserBubble(text) {
-      const w = chatContainer.querySelector('.welcome');
-      if (w) w.remove();
-      const row = document.createElement('div');
-      row.className = 'msg-row';
-      row.innerHTML = `<div class="msg-user"></div>`;
-      row.querySelector('.msg-user').textContent = text;
-      chatContainer.appendChild(row);
-      chatContainer.scrollTop = chatContainer.scrollHeight;
-    }
-
-    function addAiBubble(text) {
-      const row = document.createElement('div');
-      row.className = 'msg-row';
-      row.innerHTML = `<div class="msg-ai-wrap"><div class="ai-avatar">Э</div><div class="msg-ai"></div></div>`;
-      const el = row.querySelector('.msg-ai');
-      el.textContent = text;
-      chatContainer.appendChild(row);
-      chatContainer.scrollTop = chatContainer.scrollHeight;
-      return el;
-    }
-
-    // APIキーなしでも賢く楽しく返事する内蔵AIエンジン
-    function localBrain(text) {
-      const t = text.trim();
+      // 4. 新しいゲーム・ツールの起動
+      if (t.includes('数当て') || t.includes('かずあて')) {
+        gameState = { mode: 'guess', answer: Math.floor(Math.random() * 100) + 1, tries: 0 };
+        return applyPersona('🎯 【数当てゲーム】スタート！\n1〜100の間で僕が思い浮かべた数字を当ててみて！数字を入力してね！');
+      }
+      if (t.includes('クイズ')) {
+        const item = quizBank[Math.floor(Math.random() * quizBank.length)];
+        gameState = { mode: 'quiz', answer: item, tries: 0 };
+        return applyPersona(`❓ 【クイズ問題】\n${item.q}\n\n答えをそのまま入力してね！（「ヒント」も使えるよ）`);
+      }
+      if (t.includes('じゃんけん')) {
+        gameState = { mode: 'janken', answer: null, tries: 0 };
+        return applyPersona('✊✌️✋ 【じゃんけん勝負】！\n最初はグー、じゃんけん……（「グー」「チョキ」「パー」のどれかを送ってね！）');
+      }
+      if (t.includes('パスワード')) {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%';
+        let pw = '';
+        for (let i = 0; i < 12; i++) pw += chars.charAt(Math.floor(Math.random() * chars.length));
+        return applyPersona(`🔐 強力な12桁パスワードを生成したよ！\n\n【 ${pw} 】\n\n大切なアカウントにぜひ使ってね！`);
+      }
       if (/^[0-9+\-*/().\s]+$/.test(t) && /[+\-*/]/.test(t)) {
         try {
           const ans = Function('"use strict";return (' + t + ')')();
-          return `計算結果だよ！\n**${t} = ${ans}**`;
+          return applyPersona(`🧮 計算結果だよ！\n${t} = ${ans}`);
         } catch (e) {}
       }
       if (t.includes('おみくじ') || t.includes('運勢')) {
+        updateScore(5);
         const list = [
-          '【大吉 🌟】最高の一日になりそう！新しいことに挑戦すると大成功する予感！',
-          '【中吉 ✨】いいことが起きる兆し！好きな音楽を聴くとさらに運気アップ！',
-          '【吉 🍀】穏やかで楽しい一日。友達や家族との会話にヒントがあるかも！',
-          '【超大吉 🔥】レア運勢！ЭERK が全力で応援してるよ、今日は無敵！'
+          '【超大吉 🔥】超レア運勢！今日は何をやってもうまくいく無敵の日！（＋5 pt）',
+          '【大吉 🌟】最高の一日！新しいアイデアがどんどん湧いてくるよ！（＋5 pt）',
+          '【中吉 ✨】いいことが起きる予感！好きな音楽を聴くとさらに運気アップ！（＋5 pt）',
+          '【吉 🍀】穏やかで楽しい一日。友達との会話にラッキーが隠れてるかも！（＋5 pt）'
         ];
-        return list[Math.floor(Math.random() * list.length)];
+        return applyPersona(list[Math.floor(Math.random() * list.length)]);
       }
       if (t.includes('雑学') || t.includes('豆知識')) {
         const facts = [
-          '【雑学】ラッコは寝ている間に潮に流されないよう、仲間と手をつないで寝ることがあるんだよ！',
-          '【雑学】実は「イチゴ」や「スイカ」は木ではなく草に実がなるから、分類上は「野菜」なんだって！',
-          '【雑学】キリンの睡眠時間は1日にたった20分くらいしかないらしいよ！',
-          '【雑学】コンビニの「セブン-イレブン」は、昔は本当に朝7時から夜11時まで営業していたからその名前になったんだよ。'
+          '💡 【雑学】ラッコは寝ている間に潮に流されないよう、仲間と手をつないで寝ることがあるんだよ！',
+          '💡 【雑学】実は「イチゴ」や「スイカ」は木ではなく草に実がなるから、分類上は「野菜」なんだって！',
+          '💡 【雑学】キリンの睡眠時間は1日にたった20分くらいしかないらしいよ！',
+          '💡 【雑学】人間の脳は、起きている間ずっと小さな電球1個分（約20ワット）の電気を作っているんだよ！'
         ];
-        return facts[Math.floor(Math.random() * facts.length)];
+        return applyPersona(facts[Math.floor(Math.random() * facts.length)]);
       }
-      if (t.includes('クイズ')) {
-        const quizzes = [
-          '【問題】パンはパンでも、フライパンでも食べられないパンはなーんだ？（ヒント：カメラに関係あるよ！）',
-          '【問題】日本の都道府県で、一番面積が小さいのはどこでしょう？（ヒント：うどんが有名！）',
-          '【問題】太陽系の惑星の中で、一番大きい星はどれでしょう？（ヒント：英語でジュピター！）'
-        ];
-        return quizzes[Math.floor(Math.random() * quizzes.length)];
-      }
-      if (t.includes('こんにちは') || t.includes('やあ') || t.includes('ハロー')) {
-        return 'こんにちは！今日もЭERKに会いに来てくれてありがとう！何か話したいことや気になることはある？';
-      }
-      if (t.includes('名前') || t.includes('誰')) {
-        return '僕は「ЭERK（エーク）」！あなたが作ったオリジナルのAIアシスタントだよ。デザインもカッコよく仕上がってるでしょ？';
-      }
-      if (t.includes('天気')) {
-        const now = new Date();
-        return `今は ${now.getMonth()+1}月${now.getDate()}日 ${now.getHours()}時${now.getMinutes()}分 だね！外を見て空が晴れていたらお出かけ日和だよ☀️`;
-      }
-      if (t.includes('雑談') || t.includes('暇')) {
-        const talks = [
-          '雑談しよう！最近ハマっているゲームとか動画、音楽って何かある？',
-          'いいね！もし今すぐどこにでも旅行に行けるとしたら、どこの国や場所に行ってみたい？',
-          '暇なときは「おみくじ」とか「クイズ」って打ってみて！あと「125 * 8」みたいに計算もできるよ！'
-        ];
-        return talks[Math.floor(Math.random() * talks.length)];
-      }
-      const replies = [
-        `「${t}」だね！なるほど、それすごく面白い視点だね。もっと詳しく教えて！`,
-        `「${t}」について考えてみたよ！いろんな見方があるけど、あなた自身はどう思う？`,
-        `了解！「${t}」だね。ほかにも「おみくじ」「雑学」「クイズ」「123+456」みたいに話しかけてみてね！`
-      ];
-      return replies[Math.floor(Math.random() * replies.length)];
-    }
 
+      // 5. 日常会話・雑談
+      if (t.includes('こんにちは') || t.includes('やあ') || t.includes('おはよう') || t.includes('こんばんは')) {
+        return applyPersona('こんにちは！今日もЭERK Proを開いてくれてありがとう！何かゲームする？それとも雑談しようか？');
+      }
+      if (t.includes('何時') || t.includes('時間') || t.includes('今日')) {
+        const d = new Date();
+        return applyPersona(`今は ${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 ${d.getHours()}時${d.getMinutes()}分 だよ！`);
+      }
+
+      const fallbacks = [
+        `「${t}」だね！なるほど、それすごく面白いね。もっと詳しく聞かせてよ！`,
+        `「${t}」について考えてみたよ！いろんな見方があるけど、あなたはどう思う？`,
+        `了解！「${t}」だね。左上の「☰」メニューから僕の性格（関西弁・熱血・中二病）も変えられるから試してみてね！`
+      ];
+      return applyPersona(fallbacks[Math.floor(Math.random() * fallbacks.length)]);
+    }
+          // メッセージ送信＆履歴保存・API連携処理
     async function sendMessage() {
       const text = input.value.trim();
       if (!text) return;
@@ -349,39 +366,46 @@
 
       const apiKey = localStorage.getItem('gemini_key');
       if (!apiKey) {
-        const loading = addAiBubble('考え中...');
         setTimeout(() => {
           const reply = localBrain(text);
-          loading.textContent = reply;
+          addAiBubble(reply, true);
           chatObj.messages.push({ role: 'model', text: reply });
           saveChats();
-        }, 450);
+        }, 350);
         return;
       }
 
-      const loading = addAiBubble('考え中...');
       try {
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: chatObj.messages.map(m => ({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.text }] })) })
+          body: JSON.stringify({
+            contents: chatObj.messages.map(m => ({
+              role: m.role === 'user' ? 'user' : 'model',
+              parts: [{ text: m.text }]
+            }))
+          })
         });
         const data = await res.json();
         const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || localBrain(text);
-        loading.textContent = reply;
+        addAiBubble(reply, true);
         chatObj.messages.push({ role: 'model', text: reply });
         saveChats();
       } catch (e) {
         const fallback = localBrain(text);
-        loading.textContent = fallback;
+        addAiBubble(fallback, true);
         chatObj.messages.push({ role: 'model', text: fallback });
         saveChats();
       }
     }
 
-    input.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendMessage(); });
+    input.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendMessage();
+    });
+
     renderHistory();
     showWelcome();
   </script>
 </body>
 </html>
+          
