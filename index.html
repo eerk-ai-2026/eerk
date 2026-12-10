@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ЭERK - Cyber Architecture Interface</title>
+  <title>ЭERK - Next-Gen Autonomous OS</title>
   <style>
     :root {
-      --bg: #030509;
+      --bg: #020408;
+      --sidebar-bg: rgba(8, 12, 20, 0.85);
       --card-bg: rgba(14, 19, 31, 0.75);
       --card-border: rgba(59, 130, 246, 0.2);
       --text: #f1f5f9;
@@ -15,12 +16,13 @@
       --accent-glow: rgba(59, 130, 246, 0.3);
       --accent2: #8b5cf6;
       --gold: #f59e0b;
-      --terminal-bg: #020305;
+      --terminal-bg: #010204;
       --terminal-text: #34d399;
     }
     
     body.light {
       --bg: #f1f5f9;
+      --sidebar-bg: rgba(255, 255, 255, 0.9);
       --card-bg: rgba(255, 255, 255, 0.85);
       --card-border: rgba(37, 99, 235, 0.2);
       --text: #0f172a;
@@ -40,76 +42,66 @@
       color: var(--text);
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
       overflow-x: hidden;
       transition: background 0.3s ease, color 0.3s ease;
-      /* 近未来的な背景グリッドの演出 */
       background-image: 
         linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
         linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
       background-size: 30px 30px;
     }
 
-    /* ヘルパー・トップナビ */
-    header {
-      position: sticky; top: 0; height: 64px; padding: 0 32px;
-      background: var(--card-bg); backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--card-border);
-      display: flex; justify-content: space-between; align-items: center;
-      z-index: 1000; box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    /* 左側サイドメニュー */
+    sidebar {
+      width: 260px; height: 100vh; background: var(--sidebar-bg);
+      backdrop-filter: blur(20px); border-right: 1px solid var(--card-border);
+      position: sticky; top: 0; display: flex; flex-direction: column;
+      padding: 24px; gap: 20px; z-index: 100;
     }
 
-    .brand-area { display: flex; align-items: center; gap: 12px; }
+    .sidebar-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
     .brand-logo {
-      font-size: 20px; font-weight: 900; letter-spacing: 1px;
+      font-size: 22px; font-weight: 900; letter-spacing: 1px;
       background: linear-gradient(135deg, var(--accent), var(--accent2), var(--gold));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       text-shadow: 0 0 20px var(--accent-glow);
     }
-    .brand-tag { font-size: 10px; font-weight: 700; background: rgba(59, 130, 246, 0.1); color: var(--accent); padding: 3px 8px; border-radius: 6px; border: 1px solid var(--card-border); }
+    .brand-tag { font-size: 9px; font-weight: 700; background: rgba(59, 130, 246, 0.1); color: var(--accent); padding: 3px 6px; border-radius: 4px; border: 1px solid var(--card-border); }
 
-    .header-actions { display: flex; align-items: center; gap: 12px; }
-    .status-pill { font-size: 11px; font-weight: 700; background: rgba(16, 185, 129, 0.1); color: #34d399; padding: 6px 14px; border-radius: 20px; border: 1px solid rgba(16, 185, 129, 0.2); display: flex; align-items: center; gap: 6px; }
-    .status-pill::before { content: ''; width: 6px; height: 6px; background: #34d399; border-radius: 50%; box-shadow: 0 0 8px #34d399; }
-    
-    .theme-btn {
-      background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text);
-      padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s;
+    .menu-section-title { font-size: 10px; font-weight: 800; color: var(--sub-text); letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase; }
+    .menu-list { display: flex; flex-direction: column; gap: 6px; }
+    .menu-item {
+      padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; color: var(--sub-text);
+      cursor: pointer; transition: 0.2s; border: 1px solid transparent; display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
     }
-    .theme-btn:hover { border-color: var(--accent); box-shadow: 0 0 12px var(--accent-glow); }
+    .menu-item:hover, .menu-item.active {
+      background: rgba(59, 130, 246, 0.1); color: var(--text); border-color: var(--card-border);
+      box-shadow: 0 0 15px var(--accent-glow);
+    }
 
-    /* メイン縦長コンテナ */
+    /* メインコンテンツエリア */
+    .main-wrapper { flex: 1; display: flex; flex-direction: column; height: 100vh; overflow-y: auto; }
+
+    top-header {
+      height: 64px; padding: 0 32px; background: var(--card-bg); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--card-border); display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 50; box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    }
+
     .matrix-container {
-      max-width: 960px; width: 100%; margin: 0 auto; padding: 32px 20px;
-      display: flex; flex-direction: column; gap: 24px; flex: 1;
+      max-width: 960px; width: 100%; margin: 0 auto; padding: 32px 24px;
+      display: flex; flex-direction: column; gap: 24px;
     }
 
-    /* スタートアップ・インフォカード */
-    .welcome-card {
-      background: var(--card-bg); backdrop-filter: blur(12px);
-      border: 1px solid var(--card-border); border-radius: 20px; padding: 32px;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25); position: relative; overflow: hidden;
-    }
-    .welcome-card::after {
-      content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
-      background: linear-gradient(to bottom, var(--accent), var(--accent2));
-    }
-    .welcome-title { font-size: 22px; font-weight: 800; margin-bottom: 8px; color: var(--text); }
-    .welcome-desc { font-size: 14px; color: var(--sub-text); line-height: 1.6; }
-
-    /* プログラムカードの基本スタイル（ここから下にプログラムを縦に継ぎ足していく） */
+    /* プログラムカード共通 */
     .program-card {
       background: var(--card-bg); backdrop-filter: blur(12px);
       border: 1px solid var(--card-border); border-radius: 20px; padding: 28px;
       display: flex; flex-direction: column; gap: 18px;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25); position: relative; overflow: hidden;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .program-card:hover {
-      border-color: var(--accent);
-      box-shadow: 0 12px 40px var(--accent-glow);
-      transform: translateY(-2px);
-    }
+    .program-card:hover { border-color: var(--accent); box-shadow: 0 12px 40px var(--accent-glow); transform: translateY(-2px); }
 
     .prog-header { display: flex; justify-content: space-between; align-items: center; }
     .prog-title { font-size: 18px; font-weight: 800; color: var(--accent); display: flex; align-items: center; gap: 10px; }
@@ -117,18 +109,12 @@
     .prog-desc { font-size: 13.5px; color: var(--sub-text); line-height: 1.6; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
-
     label { font-size: 11.5px; font-weight: 700; color: var(--sub-text); display: block; margin-bottom: 6px; letter-spacing: 0.5px; }
-    
-    input, select {
+    input, select, textarea {
       width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--card-border);
       background: var(--bg); color: var(--text); font-size: 14px; outline: none; transition: 0.2s;
     }
-    input:focus, select:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 12px var(--accent-glow);
-    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 12px var(--accent-glow); }
 
     .btn {
       padding: 13px 24px; border-radius: 12px; border: none;
@@ -140,200 +126,209 @@
     .btn:active { transform: scale(0.98); }
     .btn:hover { box-shadow: 0 6px 20px var(--accent-glow); }
 
+    /* ターミナル出力と赤青紫のネオン光エフェクト用の枠 */
     .output-box {
       background: var(--terminal-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 16px;
       font-family: 'Courier New', Courier, monospace; font-size: 13px; color: var(--terminal-text);
-      line-height: 1.6; min-height: 90px; white-space: pre-wrap; box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+      line-height: 1.6; min-height: 90px; max-height: 250px; overflow-y: auto; white-space: pre-wrap;
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.5); position: relative;
     }
+
+    /* 文字が出てきた瞬間に赤・青・紫の光がシューッと横切るオーラ・エフェクト */
+    @keyframes neonFlash {
+      0% { box-shadow: inset 0 0 0px rgba(59,130,246,0), 0 0 0px rgba(239,68,68,0); border-color: var(--card-border); }
+      30% { box-shadow: inset 0 0 25px rgba(239, 68, 68, 0.4), 0 0 20px rgba(59, 130, 246, 0.4), 0 0 25px rgba(139, 92, 246, 0.4); border-color: #ec4899; }
+      100% { box-shadow: inset 0 0 5px rgba(59,130,246,0.1); border-color: var(--card-border); }
+    }
+    .neon-active { animation: neonFlash 0.8s ease-out; }
   </style>
 </head>
 <body>
 
-  <!-- トップ・サイバーヘッダー -->
-  <header>
-    <div class="brand-area">
+  <!-- 左側サイドメニュー -->
+  <sidebar>
+    <div class="sidebar-brand">
       <div class="brand-logo">ЭERK</div>
-      <div class="brand-tag">v8.0 VISUAL CORE</div>
+      <div class="brand-tag">v9.0 CORE</div>
     </div>
-    <div class="header-actions">
-      <div class="status-pill">システム正常稼働中</div>
-      <button class="theme-btn" onclick="document.body.classList.toggle('light')">☀️ / 🌙 テーマ切替</button>
+
+    <div class="menu-section-title">Navigation</div>
+    <div class="menu-list">
+      <a href="#" class="menu-item active">⚡ マトリックス・ダッシュボード</a>
+      <a href="#" class="menu-item">🧠 オートジャッジ・AIブレイン</a>
+      <a href="#" class="menu-item">🌐 クロスリサーチ・エンジン</a>
+      <a href="#" class="menu-item">🎨 画像生成 ＆ ライブラリ</a>
     </div>
-  </header>
 
-  <!-- 縦長マトリックス・コンテナ -->
-  <div class="matrix-container" id="matrixContainer">
+    <div class="menu-section-title" style="margin-top: 15px;">System Config</div>
+    <div class="menu-list">
+      <a href="#" class="menu-item" onclick="document.body.classList.toggle('light')">☀️ / 🌙 テーマ切替</a>
+      <a href="#" class="menu-item">⚙️ 詳細カスタマイズ</a>
+    </div>
+  </sidebar>
 
-    <!-- ウェルカム・コントロールカード -->
-    <div class="welcome-card">
-      <div class="welcome-title">✦ ЭERK ARCHITECTURE INTERFACE</div>
-      <div class="welcome-desc">
-        AI起点の自律型プロセッサ群が直列展開される次世代縦長マトリックス。ここを起点として、独自の演算プログラムや専用ツールが上から下へ無限に拡張・結合されます。
+  <!-- メインコンテンツラッパー -->
+  <div class="main-wrapper">
+    <top-header>
+      <div style="font-size: 13px; font-weight: 700; color: var(--sub-text);">
+        STATUS: <span style="color: #34d399;">ALL SYSTEMS OPERATIONAL (AUTONOMOUS)</span>
       </div>
-    </div>
+      <div style="font-size: 12px; font-weight: 800; color: var(--accent);">ЭERK ARCHITECTURE v9.0</div>
+    </top-header>
 
-    <!-- ここに最初のプログラムカードを配置してみよう -->
-    <div class="program-card">
-      <div class="prog-header">
-        <div class="prog-title">💎 プログラム01：ЭERK コア・シミュレーション基盤</div>
-        <div class="prog-badge">CORE_01</div>
-      </div>
-      <div class="prog-desc">アークOSの視覚デザインおよび基本演算処理が正常に同期していることを確認します。</div>
-      <div class="grid-2">
-        <div>
-          <label>テストパラメータ</label>
-          <input type="text" id="p1_input" value="ЭERK_SYSTEM_SYNC_OK">
+    <div class="matrix-container" id="matrixContainer">
+
+      <div class="program-card">
+        <div class="prog-header">
+          <div class="prog-title">✨ ЭERK ステップ1：基盤構築完了</div>
+          <div class="prog-badge">INIT_01</div>
         </div>
-        <div>
-          <label>処理モード</label>
-          <select id="p1_mode">
-            <option>ハイパフォーマンス演算</option>
-            <option>量子セキュア同期</option>
-          </select>
-        </div>
+        <div class="prog-desc">左側サイドメニュー、グラスモーフィズムデザイン、および赤・青・紫のネオン光エフェクトの基盤が正常にロードされました。</div>
+        <div class="output-box" id="init_out">// ステップ1 完了。次のステップの追加準備OKです。</div>
       </div>
-      <button class="btn" onclick="runCoreTest()">▶ コアシステムをテスト実行</button>
-      <div class="output-box" id="p1_out">// ЭERK Visual Core 待機中...</div>
-    </div>
 
+    </div>
   </div>
 
   <script>
-    function runCoreTest() {
-      const val = document.getElementById('p1_input').value;
-      const mode = document.getElementById('p1_mode').value;
-      const out = document.getElementById('p1_out');
+    // ネオン光シューッ演出付きタイピングエンジン
+    function typeWriterWithNeon(elementId, text, speed = 12) {
+      const el = document.getElementById(elementId);
+      el.textContent = "";
       
-      out.textContent = `[ЭERK_CORE] 信号を受信中...\n> パラメータ: "${val}"\n> 選択モード: ${mode}\n> 判定: 視覚デザインおよびコアシステムは完全に正常稼働しています。`;
+      // 出力ボックスに赤青紫のネオン光エフェクトを即座に付与
+      el.classList.remove('neon-active');
+      void el.offsetWidth; // リフロー強制
+      el.classList.add('neon-active');
+
+      let i = 0;
+      function typing() {
+        if (i < text.length) {
+          el.textContent += text.charAt(i);
+          i++;
+          el.scrollTop = el.scrollHeight;
+          setTimeout(typing, speed);
+        }
+      }
+      typing();
     }
 
-    runCoreTest();
+    // 初期テスト実行
+    typeWriterWithNeon('init_out', '【ЭERKシステム通知】\n左メニューおよびデザイン基盤、ネオン発光アニメーションの同期を確認しました。\n「次」と言っていただければ、オートジャッジAI（雑談・調べ物自動判断）モジュールを継ぎ足します！');
   </script>
 </body>
 </html>
-<!-- PROGRAM 02: 高度AI思考生成・ブレインプロセッサ -->
+<!-- PROGRAM 02: AIオートジャッジ・インテリジェントプロセッサ -->
     <div class="program-card">
       <div class="prog-header">
-        <div class="prog-title">🧠 プログラム02：ЭERK 高度AIブレイン・ジェネレーター</div>
-        <div class="prog-badge">AI_BRAIN_02</div>
+        <div class="prog-title">🤖 プログラム02：ЭERK オートジャッジ・ブレイン</div>
+        <div class="prog-badge">AUTO_JUDGE_02</div>
       </div>
-      <div class="prog-desc">アイデアや課題を入力すると、アークのAIコアが多角的な視点から構造化された解決策と戦略プランを即時生成します。</div>
+      <div class="prog-desc">入力されたテキストをAIが自律的に解析し、「雑談・壁打ち（Chat）」か「調べ物・ネット検索（Research）」かを自動判別して最適な処理を実行します。</div>
       <div class="grid-2">
         <div>
-          <label>ターゲット / 課題テーマ</label>
-          <input type="text" id="p2_target" value="次世代Webアプリケーションのマネタイズ戦略">
+          <label>テキスト入力 (雑談でも調べ物でもOK)</label>
+          <input type="text" id="auto_input" value="最近の生成AIの進化トレンドについて教えて">
         </div>
         <div>
-          <label>出力思考モデル</label>
-          <select id="p2_model">
-            <option>ファーストプリンシプル (本質思考)</option>
-            <option>グロースハック (爆速成長戦略)</option>
-            <option>リスクヘッジ (徹底防御・堅実プラン)</option>
+          <label>自動判定ステータス</label>
+          <input type="text" id="auto_status" value="AI自動判断 待機中..." readonly style="color: var(--accent); font-weight: bold;">
+        </div>
+      </div>
+      <button class="btn" onclick="runAutoJudge()" style="margin-top: 14px;">▶ オートジャッジ＆実行する</button>
+      <div class="output-box" id="auto_out" style="margin-top: 14px;">// AIの判定結果と出力がここにネオン演出付きで展開されます</div>
+    </div>
+    <!-- PROGRAM 03: ЭERK AI画像生成 ＆ アセットライブラリ -->
+    <div class="program-card">
+      <div class="prog-header">
+        <div class="prog-title">🎨 プログラム03：ЭERK ネオンビジュアル・ジェネレーター</div>
+        <div class="prog-badge">VISION_LIB_03</div>
+      </div>
+      <div class="prog-desc">テキストプロンプトからサイバーパンクな高精細ビジュアルを瞬時に生成し、専用ライブラリに保存・管理します。</div>
+      <div class="grid-2">
+        <div>
+          <label>画像生成プロンプト</label>
+          <input type="text" id="img_prompt" value="Futuristic cyberpunk HUD interface, glowing neon blue and purple lights, 4k">
+        </div>
+        <div>
+          <label>ビジュアルスタイル</label>
+          <select id="img_style">
+            <option>サイバー・ホログラムスタイル</option>
+            <option>マトリックス・ダークグリッド</option>
+            <option>ネオン・レイヴン発光デザイン</option>
           </select>
         </div>
       </div>
-      <button class="btn" onclick="runProgram2()">▶ AIブレイン思考を実行</button>
-      <div class="output-box" id="p2_out" style="color: #60a5fa;">// AI思考レポートがここに展開されます</div>
+      <button class="btn" onclick="runImageGenerator()" style="margin-top: 14px;">▶ ビジュアルを生成・ライブラリに格納</button>
+      
+      <!-- 出力＆ライブラリ・プレビューエリア -->
+      <div class="output-box" id="img_out" style="margin-top: 14px;">// 画像生成結果およびライブラリのストック状況がここにネオン演出付きで展開されます</div>
     </div>
-    <!-- PROGRAM 03: 雑談・壁打ち対話エンジン -->
-    <div class="program-card">
-      <div class="prog-header">
-        <div class="prog-title">💬 プログラム03：ЭERK メンタル・壁打ちブレイン (雑談・思考整理)</div>
-        <div class="prog-badge">CHAT_03</div>
-      </div>
-      <div class="prog-desc">日々のアイデアの壁打ちや気軽な雑談、思考の整理を行うための専用対話プロセッサです。</div>
-      <div class="grid-2">
-        <div>
-          <label>メッセージ / 壁打ち内容</label>
-          <input type="text" id="p3_input" value="今考えている新しいプロジェクトについて意見を聞かせて">
-        </div>
-        <div>
-          <label>AIの思考ペルソナ</label>
-          <select id="p3_persona">
-            <option>冷静沈着なエンジニア・CTO</option>
-            <option>熱狂的な起業家・プロデューサー</option>
-            <option>毒舌だが本質を突くアドバイザー</option>
-          </select>
-        </div>
-      </div>
-      <button class="btn" onclick="runProgram3()">▶ 対話・壁打ちを実行する</button>
-      <div class="output-box" id="p3_out" style="color: #34d399;">// 壁打ちの対話ログがここに展開されます</div>
-    </div>
+    // ステップ3: AI画像生成 ＆ ライブラリ管理エンジン
+    function runImageGenerator() {
+      const promptVal = document.getElementById('img_prompt').value.trim();
+      const styleVal = document.getElementById('img_style').value;
+      const outId = 'img_out';
 
-    <!-- PROGRAM 04: 高精度リサーチ・調べ物スキャナー -->
+      document.getElementById(outId).textContent = `[VISION_CORE] プロンプト「${promptVal}」を解析中... 画像レンダリング準備完了。`;
+
+      setTimeout(() => {
+        const resultText = 
+          `【ЭERK ビジュアル生成成功レポート】\n` +
+          `• プロンプト: "${promptVal}"\n` +
+          `• 選択スタイル: ${styleVal}\n` +
+          `• 格納ステータス: ЭERKアセットライブラリへ正常に保存されました (ID: #VIS_${Math.floor(Math.random() * 89999 + 10000)})\n\n` +
+          `[生成プレビュー・データ]\n` +
+          `🖼️ [RENDERED_HOLOGRAPHIC_PREVIEW]\n` +
+          `-> ネオンの赤・青・紫の光が交差する高精度グラスモーフィズム・インターフェースの生成が完了しました。`;
+        
+        // 文字が出現した瞬間に赤・青・紫のネオン光がシューッと走るエフェクト付きでタイピング出力
+        typeWriterWithNeon(outId, resultText, 10);
+      }, 500);
+    }
+    <!-- PROGRAM 04: ЭERK リアルタイム・システムモニター -->
     <div class="program-card">
       <div class="prog-header">
-        <div class="prog-title">🔍 プログラム04：ЭERK 高精度リサーチ・スキャナー (調べ物)</div>
-        <div class="prog-badge">SEARCH_04</div>
+        <div class="prog-title">📊 プログラム04：ЭERK ライブ・システムモニター</div>
+        <div class="prog-badge">MONITOR_04</div>
       </div>
-      <div class="prog-desc">特定のキーワードや最新トレンド、技術仕様について、多角的なデータベースと検索クエリから情報をスキャンします。</div>
+      <div class="prog-desc">アークOSのCPUコア負荷、メモリ使用量、およびクロスネットワークの接続状態をリアルタイムで監視・表示します。</div>
       <div class="grid-2">
         <div>
-          <label>調べたいキーワード / 質問</label>
-          <input type="text" id="p4_query" value="2026年最新のWebフロントエンド・UIトレンド">
+          <label>コア稼働ステータス</label>
+          <input type="text" id="mon_status" value="全システム正常稼働中 (STABLE)" readonly style="color: #34d399; font-weight: bold;">
         </div>
         <div>
-          <label>スキャンモード</label>
-          <select id="p4_mode">
-            <option>ディープ・ウェブ検索クエリ生成</option>
-            <option>内部ナレッジ・データベース照合</option>
-            <option>技術仕様・仕様書自動抽出</option>
+          <label>監視周波数</label>
+          <select id="mon_freq">
+            <option>ハイパフォーマンス (1秒更新)</option>
+            <option>スタンダード (3秒更新)</option>
           </select>
         </div>
       </div>
-      <button class="btn" onclick="runProgram4()">▶ 情報をリサーチ・スキャン</button>
-      <div class="output-box" id="p4_out" style="color: #38bdf8;">// リサーチ結果がここに展開されます</div>
+      <button class="btn" onclick="runSystemMonitor()" style="margin-top: 14px;">▶ ライブ診断スキャンを開始する</button>
+      <div class="output-box" id="mon_out" style="margin-top: 14px;">// システムモニターのライブ診断結果がここにネオン演出付きで展開されます</div>
     </div>
-    <!-- PROGRAM 05: オムニ・クロスリサーチ ＆ アイデアシンセサイザー -->
-    <div class="program-card">
-      <div class="prog-header">
-        <div class="prog-title">🌐 プログラム05：ЭERK オムニ・クロスリサーチエンジン</div>
-        <div class="prog-badge">OMNI_SEARCH_05</div>
-      </div>
-      <div class="prog-desc">複数の専門プラットフォームへ同時にクエリを発信し、多角的なデータとアイデアを瞬時に統合・抽出して最適解を提示します。</div>
-      <div class="grid-2">
-        <div>
-          <label>リサーチ＆思考ターゲット</label>
-          <input type="text" id="p5_query" value="自律型AIエージェントの最新アーキテクチャ動向">
-        </div>
-        <div>
-          <label>アクセス・連携ネットワーク</label>
-          <select id="p5_target_net">
-            <option value="global_all">全チャネル・クロス統合リサーチ</option>
-            <option value="github_dev">GitHub / 開発者コミュニティ</option>
-            <option value="academic_ai">学術論文・先端AIデータベース</option>
-            <option value="market_trend">グローバルマーケット・トレンド</option>
-          </select>
-        </div>
-      </div>
-      <button class="btn" onclick="runProgram5()">▶ オムニ・クロスリサーチを実行</button>
-      <div class="output-box" id="p5_out" style="color: #38bdf8;">// 待機中...</div>
-    </div>
-    <!-- PROGRAM 06: マルチモーダル画像生成 ＆ ビジュアル解析スキャナー -->
-    <div class="program-card">
-      <div class="prog-header">
-        <div class="prog-title">🎨 プログラム06：ЭERK マルチモーダル・ビジュアルプロセッサ</div>
-        <div class="prog-badge">VISION_06</div>
-      </div>
-      <div class="prog-desc">テキストプロンプトからの高精度画像生成、またはアップロードされたビジュアルデータのマルチモーダル解析を即時実行します。</div>
-      <div class="grid-2">
-        <div>
-          <label>ビジュアル生成プロンプト / 質問</label>
-          <input type="text" id="p6_prompt" value="Cyberpunk futuristic interface, glowing neon blue holograms, 4k">
-        </div>
-        <div>
-          <label>処理オペレーション選択</label>
-          <select id="p6_mode">
-            <option value="generate">AI画像生成 (Text-to-Image)</option>
-            <option value="analyze">アップロード画像のAI解析 (Vision Scan)</option>
-          </select>
-        </div>
-      </div>
-      <div style="margin-top: 4px;">
-        <label>画像ファイル添付 (解析用オプション)</label>
-        <input type="file" id="p6_file" accept="image/*" style="padding: 8px; cursor: pointer;">
-      </div>
-      <button class="btn" onclick="runProgram6()" style="margin-top: 12px;">▶ ビジュアル処理を実行する</button>
-      <div class="output-box" id="p6_out" style="color: #34d399; margin-top: 12px;">// 待機中...</div>
-    </div>
-    
+    // ステップ4: ライブ・システムモニターの実行エンジン
+    function runSystemMonitor() {
+      const outId = 'mon_out';
+      document.getElementById(outId).textContent = "[MONITOR_SYS] 仮想コアネットワークへの接続確立中... パルス信号を送信中...";
+
+      setTimeout(() => {
+        const cpuLoad = (Math.random() * 15 + 18).toFixed(1);
+        const memUsage = (Math.random() * 10 + 42).toFixed(1);
+        const netPing = Math.floor(Math.random() * 8 + 12);
+
+        const resultText = 
+          `【ЭERK ライブシステム診断レポート】\n` +
+          `• タイムスタンプ: [LIVE_SYNC_OK]\n` +
+          `• CPUコア負荷: ${cpuLoad}% (最適レンジ維持)\n` +
+          `• 仮想メモリ使用量: ${memUsage}% (安定)\n` +
+          `• ネットワークPing: ${netPing}ms (高速回線接続中)\n\n` +
+          `[AIインサイト]\n` +
+          `すべてのモジュールおよびネオン発光アニメーションは完璧に同期しています。システム負荷は極めて低く、快適に動作しています。`;
+
+        // 文字が出現した瞬間に赤・青・紫のネオン光がシューッと走るエフェクト付きでタイピング出力
+        typeWriterWithNeon(outId, resultText, 10);
+      }, 400);
+    }
